@@ -5,8 +5,8 @@ backend:
   branch: main
   auth_type: pkce
   base_url: https://auth.decapbridge.com
-  auth_endpoint: /sites/0775341b-5356-4e9b-8c3a-f35368866b76/pkce
-  auth_token_endpoint: /sites/0775341b-5356-4e9b-8c3a-f35368866b76/token
+  auth_endpoint: /sites/673d09a6-3a0b-44a5-ba5f-b3883784f926/pkce
+  auth_token_endpoint: /sites/673d09a6-3a0b-44a5-ba5f-b3883784f926/token
   gateway_url: https://gateway.decapbridge.com
   commit_messages:
     create: 'Create {{collection}} "{{slug}}"'
