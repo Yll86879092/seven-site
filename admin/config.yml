@@ -113,6 +113,7 @@ collections:
               - { label: "动漫名（如 斗罗大陆）", name: "anime", widget: "string" }
               - { label: "主封面（16:9 横图）", name: "cover", widget: "image", required: false }
               - { label: "视频链接（B站/抖音等嵌入链接，可空）", name: "videoEmbed", widget: "string", required: false }
+              - { label: "视频文件（MP4，可空）", name: "videoFile", widget: "file", required: false }
               - label: "更多预览图"
                 name: "gallery"
                 widget: "list"
@@ -136,6 +137,7 @@ collections:
               - { label: "简介", name: "desc", widget: "text", required: false }
               - { label: "封面图", name: "cover", widget: "image", required: false }
               - { label: "视频链接（可空）", name: "videoEmbed", widget: "string", required: false }
+              - { label: "视频文件（MP4，可空）", name: "videoFile", widget: "file", required: false }
               - label: "群内素材图"
                 name: "gallery"
                 widget: "list"
