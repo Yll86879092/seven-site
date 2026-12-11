@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title id="pageTitle">七星 | QIXING EDIT</title>
+<meta name="description" id="pageDesc" content="七星调色 · 动漫剪辑调色预设" />
+<style>
+  :root{
+    --bg:#06060d; --bg2:#0b0b17; --card:#0f0f1e; --line:rgba(255,255,255,.08);
+    --txt:#eceaf7; --dim:#8b89a4; --gold:#e8c37a; --violet:#a78bfa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--txt); overflow-x:hidden;
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 600px at 18% -8%, rgba(167,139,250,.16), transparent 62%),
+      radial-gradient(760px 520px at 88% 6%, rgba(232,195,122,.10), transparent 62%),
+      radial-gradient(900px 700px at 50% 108%, rgba(96,165,250,.10), transparent 62%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px;}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(6,6,13,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.16em;font-size:14px;}
+  .brand svg{width:20px;height:20px;}
+  .nav-links{display:flex;gap:28px;font-size:14px;}
+  .nav-links a{color:var(--dim);text-decoration:none;transition:.2s;}
+  .nav-links a:hover{color:var(--gold);}
+  @media(max-width:640px){.nav-links{display:none;}}
+
+  /* Hero */
+  .hero{padding:96px 0 72px;text-align:center;}
+  .seven{display:flex;justify-content:center;gap:9px;margin-bottom:26px;}
+  .seven i{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.35;display:block;}
+  .seven i.on{opacity:1;box-shadow:0 0 12px rgba(232,195,122,.9);}
+  h1.title{
+    font-size:clamp(38px,7vw,68px);line-height:1.1;font-weight:700;letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff 20%,#b9b4d6 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{margin-top:16px;color:var(--gold);font-size:15px;letter-spacing:.32em;text-transform:uppercase;}
+  .intro{max-width:640px;margin:26px auto 0;color:var(--dim);font-size:15px;line-height:2;}
+  .cta{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    padding:12px 26px;border-radius:999px;font-size:14px;text-decoration:none;
+    transition:.24s;border:1px solid transparent;display:inline-block;
+  }
+  .btn-gold{background:linear-gradient(135deg,#e8c37a,#c79a4d);color:#1a1408;font-weight:600;}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,195,122,.26);}
+  .btn-ghost{border-color:rgba(255,255,255,.16);color:var(--txt);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* section */
+  section{padding:72px 0;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px;gap:16px;flex-wrap:wrap;}
+  .sec-head h2{font-size:clamp(22px,3.4vw,30px);font-weight:600;letter-spacing:.04em;}
+  .sec-head h2 span{color:var(--gold);margin-right:10px;font-family:monospace;font-size:14px;opacity:.8;}
+  .sec-head p{color:var(--dim);font-size:13px;}
+
+  /* cc grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;}
+  .cc-card{
+    position:relative;border-radius:16px;overflow:hidden;background:var(--card);
+    border:1px solid var(--line);cursor:pointer;transition:.28s;
+  }
+  .cc-card:hover{transform:translateY(-5px);border-color:rgba(232,195,122,.4);box-shadow:0 18px 40px rgba(0,0,0,.5);}
+  .cc-cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#15152a;}
+  .cc-body{padding:16px 16px 18px;}
+  .cc-name{font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .cc-name em{font-style:normal;color:var(--gold);font-size:12px;opacity:.7;}
+  .cc-desc{margin-top:8px;color:var(--dim);font-size:13px;line-height:1.75;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+  /* price */
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+  .price-card{
+    background:linear-gradient(160deg,#12122a,#0c0c18);border:1px solid var(--line);
+    border-radius:16px;padding:26px 22px;position:relative;transition:.26s;
+  }
+  .price-card:hover{border-color:rgba(167,139,250,.45);transform:translateY(-3px);}
+  .price-card.hot{border-color:rgba(232,195,122,.55);}
+  .price-card.hot::before{
+    content:"最受欢迎";position:absolute;top:-1px;right:18px;background:var(--gold);color:#181206;
+    font-size:11px;padding:4px 10px;border-radius:0 0 8px 8px;font-weight:600;
+  }
+  .p-name{font-size:14px;color:var(--dim);letter-spacing:.06em;}
+  .p-price{margin:12px 0 14px;font-size:34px;font-weight:700;color:#fff;line-height:1;}
+  .p-price small{font-size:14px;font-weight:400;color:var(--gold);margin-left:4px;}
+  .p-note{color:var(--dim);font-size:13px;line-height:1.85;white-space:pre-line;}
+
+  /* empty */
+  .empty{color:#5c5a73;font-size:14px;padding:40px 0;text-align:center;border:1px dashed rgba(255,255,255,.1);border-radius:14px;}
+
+  /* modal */
+  .mask{position:fixed;inset:0;z-index:200;background:rgba(4,4,10,.86);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:20px;}
+  .mask.open{display:flex;}
+  .modal{
+    width:100%;max-width:880px;max-height:88vh;overflow-y:auto;background:#0c0c18;
+    border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:26px;position:relative;
+  }
+  .modal-close{position:absolute;top:14px;right:18px;font-size:22px;color:#7d7b96;cursor:pointer;line-height:1;}
+  .modal-close:hover{color:#fff;}
+  .modal h3{font-size:20px;margin-bottom:6px;}
+  .modal .m-sub{color:var(--gold);font-size:12px;letter-spacing:.18em;margin-bottom:18px;}
+  .thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:18px;}
+  .thumb-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#15152a;transition:.2s;}
+  .thumb-grid img:hover{opacity:.82;}
+  .anime-block{margin-top:22px;}
+  .anime-block h4{font-size:14px;color:#cfcbe8;margin-bottom:4px;}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:300;background:#000;display:none;align-items:center;justify-content:center;}
+  .lb.open{display:flex;}
+  .lb img{max-width:100vw;max-height:100vh;object-fit:contain;}
+  .lb-close{position:absolute;top:20px;right:24px;color:rgba(255,255,255,.6);font-size:30px;cursor:pointer;line-height:1;z-index:2;}
+  .lb-close:hover{color:#fff;}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:34px;color:rgba(255,255,255,.45);
+    cursor:pointer;padding:20px;user-select:none;z-index:2;}
+  .lb-nav:hover{color:#fff;}
+  .lb-prev{left:6px;} .lb-next{right:6px;}
+  .lb-count{position:absolute;bottom:22px;color:rgba(255,255,255,.5);font-size:13px;letter-spacing:.1em;}
+
+  footer{border-top:1px solid var(--line);padding:44px 0 60px;text-align:center;position:relative;z-index:1;}
+  footer .f-brand{letter-spacing:.3em;font-size:13px;color:var(--gold);}
+  footer .f-mail{margin-top:14px;color:var(--dim);font-size:13px;}
+  footer .f-mail a{color:var(--dim);text-decoration:none;}
+  footer .f-mail a:hover{color:var(--gold);}
+  footer .f-copy{margin-top:22px;color:#3f3d52;font-size:12px;}
+  .loading{color:#5c5a73;text-align:center;padding:60px 0;font-size:14px;}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.7 6.4L21 9.2l-5 4.4 1.6 6.6L12 16.8 6.4 20.2 8 13.6 3 9.2l6.3-.8z" fill="#e8c37a"/></svg>
+      <span>QIXING EDIT</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#cc">调色预设</a>
+      <a href="#price">定制报价</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="seven"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h1 class="title" id="heroTitle">七星调色</h1>
+    <div class="subtitle" id="heroSub">QIXING EDIT</div>
+    <p class="intro" id="heroIntro">正在加载站点内容…</p>
+    <div class="cta">
+      <a href="#cc" class="btn btn-gold">浏览调色预设</a>
+      <a href="#price" class="btn btn-ghost">查看报价</a>
+    </div>
+  </div>
+</div>
+
+<section id="cc">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span>01</span>调色预设 CC</h2>
+      <p>点击任意卡片查看预览图集</p>
+    </div>
+    <div class="grid" id="ccGrid"><div class="loading">加载中…</div></div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span>02</span>定制报价</h2>
+      <p>按视频时长与调色难度计价</p>
+    </div>
+    <div class="price-grid" id="priceGrid"><div class="loading">加载中…</div></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-brand">QIXING EDIT · 七星</div>
+    <div class="f-mail" id="contactLine">联系方式待填写</div>
+    <div class="f-copy">© <span id="year"></span> QIXING EDIT. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- CC 详情 -->
+<div class="mask" id="ccMask">
+  <div class="modal">
+    <div class="modal-close" data-close="ccMask">✕</div>
+    <h3 id="mTitle">—</h3>
+    <div class="m-sub" id="mSub">CC PRESET</div>
+    <p style="color:#8b89a4;font-size:14px;line-height:1.9;" id="mDesc"></p>
+    <div id="mGallery"></div>
+  </div>
+</div>
+
+<!-- 全屏灯箱 -->
+<div class="lb" id="lb">
+  <div class="lb-close" onclick="closeLb()">✕</div>
+  <div class="lb-nav lb-prev" onclick="lbStep(-1)">‹</div>
+  <img id="lbImg" alt="" />
+  <div class="lb-nav lb-next" onclick="lbStep(1)">›</div>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<script>
+/* ---------- 星空 ---------- */
+(function(){
+  const c = document.getElementById('stars'), x = c.getContext('2d');
+  let w, h, pts = [];
+  function init(){
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    pts = Array.from({length: Math.min(190, Math.floor(w*h/9000))}, () => ({
+      x: Math.random()*w, y: Math.random()*h,
+      r: Math.random()*1.3 + .25,
+      a: Math.random()*.6 + .12,
+      s: Math.random()*.012 + .003,
+      d: Math.random()*Math.PI*2
+    }));
+  }
+  function loop(){
+    x.clearRect(0,0,w,h);
+    for(const p of pts){
+      p.d += p.s;
+      const al = p.a * (0.55 + 0.45*Math.sin(p.d));
+      x.beginPath();
+      x.fillStyle = 'rgba(226,220,255,' + al.toFixed(3) + ')';
+      x.arc(p.x, p.y, p.r, 0, 6.284);
+      x.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize', init);
+  init(); loop();
+})();
+
+/* ---------- 数据加载 ---------- */
+const BUST = '?v=' + Date.now();
+async function getJSON(path, fallback){
+  try{
+    const r = await fetch('./' + path + BUST, {cache:'no-store'});
+    if(!r.ok) throw 0;
+    return await r.json();
+  }catch(e){ return fallback; }
+}
+
+let DATA = { site:{}, cc:[], anime:[], price:[] };
+
+async function boot(){
+  const [site, cc, anime, price] = await Promise.all([
+    getJSON('data/site.json', {}),
+    getJSON('data/cc_list.json', {items:[]}),
+    getJSON('data/anime_list.json', {items:[]}),
+    getJSON('data/pricing.json', {items:[]})
+  ]);
+
+  DATA.site  = site || {};
+  DATA.cc    = (cc.items || []).filter(i => i && i.name);
+  DATA.anime = (anime.items || []).filter(i => i && i.name);
+  DATA.price = (price.items || []).filter(i => i && i.name);
+
+  // 站点信息
+  const s = DATA.site;
+  document.title = (s.title || '七星') + ' | QIXING EDIT';
+  if(s.hero_title) document.getElementById('heroTitle').textContent = s.hero_title;
+  if(s.hero_sub)   document.getElementById('heroSub').textContent   = s.hero_sub;
+  if(s.intro)      document.getElementById('heroIntro').textContent = s.intro;
+  if(s.contact){
+    document.getElementById('contactLine').innerHTML =
+      '联系：<a href="mailto:' + s.contact + '">' + s.contact + '</a>';
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  renderCC();
+  renderPrice();
+}
+
+function img(src, name){
+  if(src) return src;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">' +
+    '<rect width="640" height="360" fill="#15152a"/>' +
+    '<text x="320" y="188" fill="#3f3d58" font-size="20" font-family="sans-serif" text-anchor="middle">' +
+    (name || 'NO IMAGE').replace(/[<>&]/g,'') + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function renderCC(){
+  const box = document.getElementById('ccGrid');
+  if(!DATA.cc.length){
+    box.innerHTML = '<div class="empty">还没有调色预设，登录后台添加第一条 CC 即可。</div>';
+    return;
+  }
+  box.innerHTML = '';
+  DATA.cc.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'cc-card';
+    const cnt = DATA.anime.filter(a => (a.cc || '') === item.name).length;
+    el.innerHTML =
+      '<img class="cc-cover" loading="lazy" src="' + img(item.cover, item.name) + '" alt="' + (item.name||'') + '">' +
+      '<div class="cc-body">' +
+        '<div class="cc-name"><span>' + (item.name||'') + '</span><em>' + (cnt ? cnt + ' 组样片' : '') + '</em></div>' +
+        '<div class="cc-desc">' + (item.desc || '暂无简介') + '</div>' +
+      '</div>';
+    el.onclick = () => openCC(item);
+    box.appendChild(el);
+  });
+}
+
+function renderPrice(){
+  const box = document.getElementById('priceGrid');
+  if(!DATA.price.length){
+    box.innerHTML = '<div class="empty">还没有报价条目，登录后台添加即可。</div>';
+    return;
+  }
+  box.innerHTML = '';
+  DATA.price.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'price-card' + (p.hot ? ' hot' : '');
+    el.innerHTML =
+      '<div class="p-name">' + (p.name||'') + '</div>' +
+      '<div class="p-price">' + (p.price||'') + '<small>' + (p.unit||'元') + '</small></div>' +
+      '<div class="p-note">' + (p.note||'') + '</div>';
+    box.appendChild(el);
+  });
+}
+
+/* ---------- CC 详情 ---------- */
+function openCC(item){
+  document.getElementById('mTitle').textContent = item.name || '';
+  document.getElementById('mSub').textContent = 'CC PRESET';
+  document.getElementById('mDesc').textContent = item.desc || '';
+
+  const g = document.getElementById('mGallery');
+  g.innerHTML = '';
+  const list = DATA.anime.filter(a => (a.cc || '') === item.name);
+
+  if(!list.length){
+    g.innerHTML = '<div class="empty" style="margin-top:20px">这套 CC 还没有上传样片</div>';
+  } else {
+    list.forEach(a => {
+      const blk = document.createElement('div');
+      blk.className = 'anime-block';
+      const imgs = (a.gallery || []).map(g2 => typeof g2 === 'string' ? g2 : (g2.image || ''))
+                    .filter(Boolean);
+      blk.innerHTML = '<h4>' + (a.name||'') + '</h4>' +
+        '<div class="thumb-grid">' +
+        imgs.map(src => '<img loading="lazy" src="' + src + '" alt="">').join('') +
+        '</div>';
+      g.appendChild(blk);
+    });
+    g.querySelectorAll('.thumb-grid img').forEach(im => {
+      im.onclick = () => {
+        const all = Array.from(g.querySelectorAll('.thumb-grid img')).map(x => x.src);
+        openLb(all, all.indexOf(im.src));
+      };
+    });
+  }
+  document.getElementById('ccMask').classList.add('open');
+}
+
+/* ---------- 灯箱 ---------- */
+let LB = { list: [], i: 0, sx: 0 };
+function openLb(list, i){
+  LB.list = list; LB.i = i;
+  paintLb();
+  document.getElementById('lb').classList.add('open');
+}
+function paintLb(){
+  document.getElementById('lbImg').src = LB.list[LB.i];
+  document.getElementById('lbCount').textContent = (LB.i+1) + ' / ' + LB.list.length;
+}
+function lbStep(d){
+  if(!LB.list.length) return;
+  LB.i = (LB.i + d + LB.list.length) % LB.list.length;
+  paintLb();
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => {
+  const open = document.getElementById('lb').classList.contains('open');
+  if(!open) return;
+  if(e.key === 'Escape') closeLb();
+  if(e.key === 'ArrowLeft') lbStep(-1);
+  if(e.key === 'ArrowRight') lbStep(1);
+});
+
+document.getElementById('lb').addEventListener('touchstart', e => { LB.sx = e.touches[0].clientX; });
+document.getElementById('lb').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - LB.sx;
+  if(Math.abs(dx) > 45) lbStep(dx > 0 ? -1 : 1);
+});
+
+/* ---------- 关闭 ---------- */
+document.querySelectorAll('[data-close]').forEach(el => {
+  el.onclick = () => document.getElementById(el.dataset.close).classList.remove('open');
+});
+document.querySelectorAll('.mask').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+boot();
+</script>
+</body>
+</html>
