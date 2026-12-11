@@ -1,7 +1,7 @@
 # ===== DecapBridge 认证（自动生成，请勿手改）=====
 backend:
   name: git-gateway
-  repo: Yll86879092/seven-site
+  repo: sevenqixing/seven-site
   branch: main
   auth_type: pkce
   base_url: https://auth.decapbridge.com
@@ -27,7 +27,7 @@ logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 media_folder: "images/uploads"
 public_folder: "/seven-site/images/uploads"
 
-site_url: https://yll86879092.github.io/seven-site
+site_url: https://sevenqixing.github.io/seven-site
 
 # ===== 内容 =====
 collections:
