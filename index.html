@@ -31,7 +31,10 @@
         .header{background:linear-gradient(115deg,var(--pink) 0%,var(--pink-soft) 38%,var(--blue-soft) 62%,var(--blue) 100%);padding:18px 0;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(150,120,160,.12)}
         .header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
         .identity{display:flex;align-items:center;gap:12px}
-        .avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--blue);flex:none}
+        .avatar-wrap{width:50px;height:50px;border-radius:50%;flex:none;position:relative;overflow:hidden;border:2px solid #fff;background:linear-gradient(135deg,var(--pink),var(--blue));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(150,120,160,.18)}
+        .avatar-wrap .avatar-ph{color:#fff;font-size:20px;line-height:1;position:relative;z-index:1}
+        .avatar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:2}
+        .avatar.on{display:block}
         .id-text .brand{font-size:20px;font-weight:700;letter-spacing:1px;color:var(--nav-text)}
         .id-text .alias-line{font-size:12px;color:var(--accent);margin-top:2px}
         .id-text .sub{font-size:12px;color:var(--nav-text);opacity:.75;margin-top:2px;min-height:14px}
@@ -59,11 +62,19 @@
         .section-head p{color:var(--ink-soft);font-size:14px}
 
         /* 统一价格条 */
-        .price-bar{background:#fff;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:16px;padding:18px 20px;margin-bottom:24px;box-shadow:0 3px 10px rgba(180,150,190,.1)}
-        .price-bar .price-items{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:8px}
-        .price-bar .price-item b{color:var(--accent);font-size:16px}
-        .price-bar .price-item span{font-size:13px;color:var(--ink-soft);margin-left:4px}
-        .price-bar .note{font-size:12px;color:var(--ink-soft)}
+        .info-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:0 3px 10px rgba(180,150,190,.1)}
+        .info-card.notice{border-left-color:var(--purple)}
+        .info-title{font-size:16px;color:var(--nav-text);margin-bottom:12px;display:flex;align-items:center;gap:6px;font-weight:700}
+        .info-title .star{color:var(--accent)}
+        .price-rows{display:flex;flex-direction:column}
+        .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+        .price-row:first-child{padding-top:0}
+        .price-row:last-child{border-bottom:none;padding-bottom:0}
+        .price-row span{font-size:14px;color:var(--ink);line-height:1.5}
+        .price-row b{color:var(--accent);font-size:16px;font-weight:700;white-space:nowrap}
+        .notice-rows{list-style:none;display:flex;flex-direction:column;gap:9px}
+        .notice-rows li{font-size:13.5px;color:var(--ink);line-height:1.6;padding-left:16px;position:relative}
+        .notice-rows li::before{content:"✦";position:absolute;left:0;top:1px;color:var(--pink);font-size:11px}
 
         /* 分类 chips */
         .chip-group{margin-bottom:14px}
@@ -138,10 +149,12 @@
         .contact-box{background:linear-gradient(115deg,var(--pink),var(--blue) 130%);border-radius:18px;padding:34px;text-align:center;color:var(--nav-text);box-shadow:0 8px 22px rgba(150,120,160,.16)}
         .contact-box h2{margin-bottom:10px}
         .contact-box p{opacity:.85}
-        .contact-box .contact-line{margin-top:14px;font-weight:600;word-break:break-all}
-        .contact-qr{margin-top:16px;display:inline-flex;flex-direction:column;align-items:center;gap:8px}
-        .contact-qr img{width:170px;height:170px;object-fit:contain;background:#fff;padding:8px;border-radius:14px;box-shadow:0 4px 14px rgba(150,120,160,.22);display:block}
-        .contact-qr span{font-size:12px;opacity:.75}
+        .contact-box .contact-line{margin-top:12px;font-weight:600;line-height:1.9;font-size:14px;word-break:break-word}
+        .contact-box .contact-line div{white-space:nowrap}
+        .contact-qrs{margin-top:16px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+        .qr-card{background:#fff;padding:9px;border-radius:14px;box-shadow:0 4px 14px rgba(150,120,160,.2);display:flex;flex-direction:column;align-items:center;gap:6px}
+        .qr-card img{width:132px;height:132px;object-fit:contain;display:block;border-radius:8px;background:#fff}
+        .qr-card span{font-size:12px;color:#8a7a86}
 
         .note.dur{margin-top:4px;color:var(--accent);font-weight:600}
         .detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
@@ -179,6 +192,14 @@
             #searchInput,#animeSearch{font-size:16px}
             .detail-media .gallery{grid-template-columns:repeat(2,1fr)}
             .preview-gallery{grid-template-columns:repeat(2,1fr)}
+            .avatar-wrap{width:42px;height:42px}
+            .avatar-wrap .avatar-ph{font-size:17px}
+            .info-card{padding:16px}
+            .price-row span{font-size:13px}
+            .price-row b{font-size:15px}
+            .notice-rows li{font-size:13px}
+            .qr-card img{width:116px;height:116px}
+            .contact-qrs{gap:10px}
         }
     </style>
 </head>
@@ -187,7 +208,7 @@
 <header class="header">
     <div class="container">
         <div class="identity">
-            <img class="avatar" id="avatarImg" src="" alt="头像" style="display:none">
+            <div class="avatar-wrap"><span class="avatar-ph">★</span><img class="avatar" id="avatarImg" src="" alt="头像"></div>
             <div class="id-text">
                 <div class="brand" id="brandName">七星</div>
                 <div class="alias-line" id="brandAlias">别名：Seven</div>
@@ -236,10 +257,14 @@
                 <h2><span class="star">★</span> <span id="colorTitle">调色库</span></h2>
             </div>
 
-            <div class="price-bar" id="priceBar">
-                <div class="price-items" id="priceItems"></div>
-                <div class="note" id="priceNote"></div>
-                <div class="note dur" id="priceDuration"></div>
+            <div class="info-card" id="priceBar">
+                <h3 class="info-title"><span class="star">★</span> <span id="priceTitle">价目表</span></h3>
+                <div class="price-rows" id="priceItems"></div>
+            </div>
+
+            <div class="info-card notice" id="noticeCard" style="display:none">
+                <h3 class="info-title"><span class="star">★</span> <span id="noticeTitle">必看</span></h3>
+                <ul class="notice-rows" id="noticeItems"></ul>
             </div>
 
             <div class="chip-group">
@@ -267,10 +292,7 @@
                 <h2 id="contactTitle">★ 联系接单</h2>
                 <p id="contactText">网站展示的工期、价格、预览仅供参考，具体以聊天确认为准。</p>
                 <div class="contact-line" id="contactLine"></div>
-                <div class="contact-qr" id="contactQr" style="display:none">
-                    <img id="contactQrImg" alt="扫码加我">
-                    <span id="contactQrNote">扫码加我</span>
-                </div>
+                <div class="contact-qrs" id="contactQrs" style="display:none"></div>
             </div>
         </div>
     </section>
@@ -439,13 +461,25 @@ function show(id){
 function showList(){ show("view-list"); }
 
 // ================= 全局文案 =================
+function listStr(arr){
+    if (!Array.isArray(arr)) return [];
+    return arr.map(x => {
+        if (typeof x === 'string') return x;
+        if (x && typeof x === 'object') return x.text || x.value || x.name || x.label || "";
+        return "";
+    }).map(x => String(x).trim()).filter(Boolean);
+}
 function setText(id, val){ const el = document.getElementById(id); if(!el) return; el.textContent = val || ""; }
 function renderSite(){
     document.getElementById("brandName").textContent = SITE.brand || "七星";
     document.getElementById("brandAlias").textContent = SITE.alias ? ("别名：" + SITE.alias) : "";
     document.getElementById("idSub").textContent = SITE.sub || "";
     const av = assetUrl(SITE.avatar || "");
-    if (av){ const img = document.getElementById("avatarImg"); img.src = av; img.style.display = ""; }
+    const avImg = document.getElementById("avatarImg");
+    if (avImg){
+        if (av){ avImg.src = av; avImg.classList.add("on"); }
+        else { avImg.removeAttribute("src"); avImg.classList.remove("on"); }
+    }
 
     const plats = Array.isArray(SITE.platforms) ? SITE.platforms : [];
     document.getElementById("platforms").innerHTML = plats.filter(p => p && (p.name || p.handle)).map(p => `
@@ -460,14 +494,21 @@ function renderSite(){
     setText("contactTitle", SITE.contactTitle || "★ 联系接单");
     setText("contactText", SITE.contactText || "");
     const cl = document.getElementById("contactLine");
-    cl.textContent = SITE.contact || "";
-    cl.style.display = SITE.contact ? "" : "none";
-    const qrBox = document.getElementById("contactQr");
+    if (cl){
+        let rows = listStr(SITE.contactRows);
+        if (!rows.length && SITE.contact) rows = String(SITE.contact).split(/\s{2,}|\n/).filter(x => x.trim());
+        cl.innerHTML = rows.map(r => `<div>${esc(r)}</div>`).join("");
+        cl.style.display = rows.length ? "" : "none";
+    }
+    const qrBox = document.getElementById("contactQrs");
     if (qrBox){
-        const q = assetUrl(SITE.qr || "");
-        qrBox.style.display = q ? "" : "none";
-        if (q) document.getElementById("contactQrImg").src = q;
-        setText("contactQrNote", SITE.qrNote || "扫码加我");
+        const list = [];
+        if (SITE.qrQQ) list.push({src: assetUrl(SITE.qrQQ), label: "QQ 扫码"});
+        if (SITE.qrWechat) list.push({src: assetUrl(SITE.qrWechat), label: "微信 扫码"});
+        if (!list.length && SITE.qr) list.push({src: assetUrl(SITE.qr), label: SITE.qrNote || "扫码加我"});
+        const valid = list.filter(x => x.src);
+        qrBox.innerHTML = valid.map(x => `<div class="qr-card"><img src="${esc(x.src)}" alt="${esc(x.label)}"><span>${esc(x.label)}</span></div>`).join("");
+        qrBox.style.display = valid.length ? "" : "none";
     }
     if (SITE.footerText){
         document.getElementById("siteFooter").innerHTML = '<span class="star">★</span> ' + esc(SITE.footerText);
@@ -475,18 +516,28 @@ function renderSite(){
 }
 
 function renderPrices(){
+    const bar = document.getElementById("priceBar");
     const box = document.getElementById("priceItems");
     if (!PRICES.length){
-        document.getElementById("priceBar").style.display = "none";
-        return;
+        if (bar) bar.style.display = "none";
+    } else if (box){
+        if (bar) bar.style.display = "";
+        box.innerHTML = PRICES.map(p => `
+            <div class="price-row">
+                <span>${esc(p.name || p.label || "")}</span>
+                <b>${esc(p.price || p.value || "")}</b>
+            </div>`).join("");
     }
-    box.innerHTML = PRICES.map(p => `<div class="price-item"><b>${esc(p.price || p.value || "")}</b><span>${esc(p.name || p.label || "")}</span></div>`).join("");
-    document.getElementById("priceNote").textContent = SITE.priceNote || "";
-    const durEl = document.getElementById("priceDuration");
-    if (durEl){
-        durEl.textContent = SITE.durationNote || "";
-        durEl.style.display = SITE.durationNote ? "" : "none";
+    setText("priceTitle", SITE.priceTitle || "价目表");
+
+    const card = document.getElementById("noticeCard");
+    const ul = document.getElementById("noticeItems");
+    const notices = listStr(SITE.notices);
+    if (card && ul){
+        card.style.display = notices.length ? "" : "none";
+        ul.innerHTML = notices.map(n => `<li>${esc(n)}</li>`).join("");
     }
+    setText("noticeTitle", SITE.noticeTitle || "必看");
 }
 
 // ================= 卡片 =================
