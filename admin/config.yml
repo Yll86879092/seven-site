@@ -1,0 +1,97 @@
+# ===== DecapBridge 认证（由 DecapBridge 站点页面自动生成）=====
+backend:
+  name: git-gateway
+  repo: Yll86879092/seven-site
+  branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/0775341b-5356-4e9b-8c3a-f35368866b76/pkce
+  auth_token_endpoint: /sites/0775341b-5356-4e9b-8c3a-f35368866b76/token
+  gateway_url: https://gateway.decapbridge.com
+  commit_messages:
+    create: 'Create {{collection}} "{{slug}}"'
+    update: 'Update {{collection}} "{{slug}}"'
+    delete: 'Delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Upload "{{path}}"'
+    deleteMedia: 'Delete "{{path}}"'
+
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+
+# ===== 媒体（图片）存放位置 =====
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# ===== 内容集合 =====
+collections:
+  - name: "site"
+    label: "站点设置"
+    files:
+      - name: "site"
+        label: "基础信息"
+        file: "data/site.json"
+        fields:
+          - { label: "浏览器标题", name: "title", widget: "string" }
+          - { label: "首页大标题", name: "hero_title", widget: "string" }
+          - { label: "首页副标题（英文）", name: "hero_sub", widget: "string", required: false }
+          - { label: "首页简介", name: "intro", widget: "text", required: false }
+          - { label: "联系方式（邮箱或 QQ）", name: "contact", widget: "string", required: false }
+
+  - name: "cc"
+    label: "调色预设 CC"
+    files:
+      - name: "cc_list"
+        label: "CC 列表"
+        file: "data/cc_list.json"
+        fields:
+          - label: "CC 条目"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "CC 名称", name: "name", widget: "string" }
+              - { label: "封面图", name: "cover", widget: "image", required: false }
+              - { label: "简介", name: "desc", widget: "text", required: false }
+
+  - name: "anime"
+    label: "样片图集"
+    files:
+      - name: "anime_list"
+        label: "动漫 / 作品列表"
+        file: "data/anime_list.json"
+        fields:
+          - label: "作品条目"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "作品名", name: "name", widget: "string" }
+              - { label: "所属 CC 名称（要和 CC 列表里的名字完全一致）", name: "cc", widget: "string" }
+              - label: "预览图"
+                name: "gallery"
+                widget: "list"
+                required: false
+                field: { label: "图片", name: "image", widget: "image" }
+
+  - name: "pricing"
+    label: "报价"
+    files:
+      - name: "pricing"
+        label: "价格套餐"
+        file: "data/pricing.json"
+        fields:
+          - label: "套餐条目"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "套餐名称", name: "name", widget: "string" }
+              - { label: "价格", name: "price", widget: "string" }
+              - { label: "价格单位", name: "unit", widget: "string", default: "元" }
+              - { label: "说明", name: "note", widget: "text", required: false }
+              - { label: "标记为最受欢迎", name: "hot", widget: "boolean", default: false, required: false }
