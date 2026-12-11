@@ -25,7 +25,9 @@ logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 
 # ===== 媒体（图片）存放位置 =====
 media_folder: "images/uploads"
-public_folder: "/images/uploads"
+public_folder: "/seven-site/images/uploads"
+
+site_url: https://yll86879092.github.io/seven-site
 
 # ===== 内容集合 =====
 collections:
