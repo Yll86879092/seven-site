@@ -1,3 +1,7 @@
 {
-  "items": []
+  "items": [
+    { "title": "七星CC1", "category": "国漫调色", "cover": "" },
+    { "title": "七星CC2", "category": "国漫调色", "cover": "" },
+    { "title": "七星CC3", "category": "漫剧调色", "cover": "" }
+  ]
 }
