@@ -143,6 +143,7 @@
         .contact-qr img{width:170px;height:170px;object-fit:contain;background:#fff;padding:8px;border-radius:14px;box-shadow:0 4px 14px rgba(150,120,160,.22);display:block}
         .contact-qr span{font-size:12px;opacity:.75}
 
+        .note.dur{margin-top:4px;color:var(--accent);font-weight:600}
         .detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
         .detail-meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink-soft)}
         .detail-meta span b{color:var(--accent);font-weight:700}
@@ -238,6 +239,7 @@
             <div class="price-bar" id="priceBar">
                 <div class="price-items" id="priceItems"></div>
                 <div class="note" id="priceNote"></div>
+                <div class="note dur" id="priceDuration"></div>
             </div>
 
             <div class="chip-group">
@@ -480,6 +482,11 @@ function renderPrices(){
     }
     box.innerHTML = PRICES.map(p => `<div class="price-item"><b>${esc(p.price || p.value || "")}</b><span>${esc(p.name || p.label || "")}</span></div>`).join("");
     document.getElementById("priceNote").textContent = SITE.priceNote || "";
+    const durEl = document.getElementById("priceDuration");
+    if (durEl){
+        durEl.textContent = SITE.durationNote || "";
+        durEl.style.display = SITE.durationNote ? "" : "none";
+    }
 }
 
 // ================= 卡片 =================
@@ -642,7 +649,6 @@ function renderPresetGrid(list){
             <div class="card-body">
                 <h3>${esc(p.title)}</h3>
                 <p class="card-sub">${esc(p.category)}</p>
-                ${(p.price || p.duration) ? `<div class="card-meta">${p.price ? `<em class="p">${esc(p.price)}</em>` : ""}${p.duration ? `<em>工期 ${esc(p.duration)}</em>` : ""}</div>` : ""}
                 <div class="detail-go">查看全部预览</div>
             </div>
         </div>`).join("");
@@ -664,9 +670,7 @@ function openPreset(title){
     document.getElementById("detailSearch").value = "";
     document.getElementById("detailTitle").textContent = p.title;
     document.getElementById("detailMeta").innerHTML =
-        (p.category ? `<span>类型 <b>${esc(p.category)}</b></span>` : "") +
-        (p.price ? `<span>价格 <b>${esc(p.price)}</b></span>` : "") +
-        (p.duration ? `<span>工期 <b>${esc(p.duration)}</b></span>` : "");
+        (p.category ? `<span>类型 <b>${esc(p.category)}</b></span>` : "");
     document.getElementById("detailVideo").innerHTML = p.videoFile ? videoBlock(p.videoFile) : "";
     renderDetailGroups(animesOfPreset(p.title));
     show("view-detail");
