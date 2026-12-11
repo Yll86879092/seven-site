@@ -1,419 +1,766 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title id="pageTitle">七星 | QIXING EDIT</title>
-<meta name="description" id="pageDesc" content="七星调色 · 动漫剪辑调色预设" />
-<style>
-  :root{
-    --bg:#06060d; --bg2:#0b0b17; --card:#0f0f1e; --line:rgba(255,255,255,.08);
-    --txt:#eceaf7; --dim:#8b89a4; --gold:#e8c37a; --violet:#a78bfa;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg); color:var(--txt); overflow-x:hidden;
-    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
-  body::after{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(900px 600px at 18% -8%, rgba(167,139,250,.16), transparent 62%),
-      radial-gradient(760px 520px at 88% 6%, rgba(232,195,122,.10), transparent 62%),
-      radial-gradient(900px 700px at 50% 108%, rgba(96,165,250,.10), transparent 62%);
-  }
-  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px;}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七星｜业务预览</title>
+    <meta property="og:title" content="七星｜业务预览">
+    <meta name="description" content="七星 · 调色 · 素材 · 修复业务预览">
+    <style>
+        :root{
+            --pink:#f6c9da;
+            --pink-soft:#fdeaf1;
+            --blue:#cfe2f7;
+            --blue-soft:#eef4fc;
+            --purple:#dccdf0;
+            --cream:#fbf7fb;
+            --ink:#4a3542;
+            --ink-soft:#8c7482;
+            --card:#ffffff;
+            --line:#f3e2ec;
+            --accent:#c96f97;
+            --nav-text:#5a2f45;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+        body{background:var(--cream);color:var(--ink);background-image:radial-gradient(circle at 12% 20%,rgba(216,205,240,.16) 0,transparent 26%),radial-gradient(circle at 88% 12%,rgba(207,226,247,.2) 0,transparent 24%),radial-gradient(circle at 82% 86%,rgba(253,234,241,.5) 0,transparent 30%)}
+        body::before{content:"✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★";position:fixed;inset:0;z-index:0;pointer-events:none;color:var(--pink-soft);font-size:18px;letter-spacing:26px;line-height:3.4;overflow:hidden;opacity:.55}
+        header,.section,.view,.contact-box,footer{position:relative;z-index:1}
+        .container{max-width:1200px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
 
-  header{position:sticky;top:0;z-index:60;background:rgba(6,6,13,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.16em;font-size:14px;}
-  .brand svg{width:20px;height:20px;}
-  .nav-links{display:flex;gap:28px;font-size:14px;}
-  .nav-links a{color:var(--dim);text-decoration:none;transition:.2s;}
-  .nav-links a:hover{color:var(--gold);}
-  @media(max-width:640px){.nav-links{display:none;}}
+        /* 顶栏 */
+        .header{background:linear-gradient(115deg,var(--pink) 0%,var(--pink-soft) 38%,var(--blue-soft) 62%,var(--blue) 100%);padding:18px 0;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(150,120,160,.12)}
+        .header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+        .identity{display:flex;align-items:center;gap:12px}
+        .avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--blue);flex:none}
+        .id-text .brand{font-size:20px;font-weight:700;letter-spacing:1px;color:var(--nav-text)}
+        .id-text .alias-line{font-size:12px;color:var(--accent);margin-top:2px}
+        .id-text .sub{font-size:12px;color:var(--nav-text);opacity:.75;margin-top:2px;min-height:14px}
+        .platforms{display:flex;flex-wrap:wrap;gap:10px}
+        .platform{display:flex;align-items:center;gap:6px;background:#fff;color:var(--nav-text);padding:7px 13px;border-radius:20px;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(150,120,160,.12)}
+        .platform svg{width:14px;height:14px;fill:var(--accent)}
+        .nav{display:flex;flex-wrap:wrap;gap:4px;width:100%;margin-top:4px}
+        .nav a{color:var(--nav-text);text-decoration:none;margin:0 10px;font-size:14px;font-weight:500;cursor:pointer}
+        .nav a:hover{opacity:.7}
 
-  /* Hero */
-  .hero{padding:96px 0 72px;text-align:center;}
-  .seven{display:flex;justify-content:center;gap:9px;margin-bottom:26px;}
-  .seven i{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.35;display:block;}
-  .seven i.on{opacity:1;box-shadow:0 0 12px rgba(232,195,122,.9);}
-  h1.title{
-    font-size:clamp(38px,7vw,68px);line-height:1.1;font-weight:700;letter-spacing:.02em;
-    background:linear-gradient(180deg,#fff 20%,#b9b4d6 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .subtitle{margin-top:16px;color:var(--gold);font-size:15px;letter-spacing:.32em;text-transform:uppercase;}
-  .intro{max-width:640px;margin:26px auto 0;color:var(--dim);font-size:15px;line-height:2;}
-  .cta{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap;}
-  .btn{
-    padding:12px 26px;border-radius:999px;font-size:14px;text-decoration:none;
-    transition:.24s;border:1px solid transparent;display:inline-block;
-  }
-  .btn-gold{background:linear-gradient(135deg,#e8c37a,#c79a4d);color:#1a1408;font-weight:600;}
-  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,195,122,.26);}
-  .btn-ghost{border-color:rgba(255,255,255,.16);color:var(--txt);}
-  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+        /* Hero */
+        .hero{padding:54px 0 30px;text-align:center;position:relative;overflow:hidden}
+        .hero .deco{position:absolute;color:var(--pink);opacity:.55}
+        .hero .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:.7}
+        .hero h2{font-size:30px;color:var(--nav-text);position:relative;letter-spacing:2px}
+        .hero h2::before,.hero h2::after{content:"✧";color:var(--blue);font-size:20px;margin:0 10px;vertical-align:middle;opacity:.8}
+        .hero .star{color:var(--accent)}
 
-  /* section */
-  section{padding:72px 0;}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px;gap:16px;flex-wrap:wrap;}
-  .sec-head h2{font-size:clamp(22px,3.4vw,30px);font-weight:600;letter-spacing:.04em;}
-  .sec-head h2 span{color:var(--gold);margin-right:10px;font-family:monospace;font-size:14px;opacity:.8;}
-  .sec-head p{color:var(--dim);font-size:13px;}
+        /* 板块通用 */
+        .section{padding:34px 0}
+        .section-head{margin-bottom:22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+        .section-head h2{font-size:23px;display:flex;align-items:center;gap:8px;padding-bottom:10px;position:relative}
+        .section-head h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:2px;background:linear-gradient(90deg,var(--pink),var(--blue));border-radius:2px}
+        .section-head h2 .star{color:var(--accent)}
+        .section-head p{color:var(--ink-soft);font-size:14px}
 
-  /* cc grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;}
-  .cc-card{
-    position:relative;border-radius:16px;overflow:hidden;background:var(--card);
-    border:1px solid var(--line);cursor:pointer;transition:.28s;
-  }
-  .cc-card:hover{transform:translateY(-5px);border-color:rgba(232,195,122,.4);box-shadow:0 18px 40px rgba(0,0,0,.5);}
-  .cc-cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#15152a;}
-  .cc-body{padding:16px 16px 18px;}
-  .cc-name{font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .cc-name em{font-style:normal;color:var(--gold);font-size:12px;opacity:.7;}
-  .cc-desc{margin-top:8px;color:var(--dim);font-size:13px;line-height:1.75;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+        /* 统一价格条 */
+        .price-bar{background:#fff;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:16px;padding:18px 20px;margin-bottom:24px;box-shadow:0 3px 10px rgba(180,150,190,.1)}
+        .price-bar .price-items{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:8px}
+        .price-bar .price-item b{color:var(--accent);font-size:16px}
+        .price-bar .price-item span{font-size:13px;color:var(--ink-soft);margin-left:4px}
+        .price-bar .note{font-size:12px;color:var(--ink-soft)}
 
-  /* price */
-  .price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
-  .price-card{
-    background:linear-gradient(160deg,#12122a,#0c0c18);border:1px solid var(--line);
-    border-radius:16px;padding:26px 22px;position:relative;transition:.26s;
-  }
-  .price-card:hover{border-color:rgba(167,139,250,.45);transform:translateY(-3px);}
-  .price-card.hot{border-color:rgba(232,195,122,.55);}
-  .price-card.hot::before{
-    content:"最受欢迎";position:absolute;top:-1px;right:18px;background:var(--gold);color:#181206;
-    font-size:11px;padding:4px 10px;border-radius:0 0 8px 8px;font-weight:600;
-  }
-  .p-name{font-size:14px;color:var(--dim);letter-spacing:.06em;}
-  .p-price{margin:12px 0 14px;font-size:34px;font-weight:700;color:#fff;line-height:1;}
-  .p-price small{font-size:14px;font-weight:400;color:var(--gold);margin-left:4px;}
-  .p-note{color:var(--dim);font-size:13px;line-height:1.85;white-space:pre-line;}
+        /* 分类 chips */
+        .chip-group{margin-bottom:14px}
+        .chip-label{font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+        .chips{display:flex;flex-wrap:wrap;gap:10px}
+        .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 15px;font-size:13px;color:var(--ink);cursor:pointer;text-decoration:none;transition:all .18s}
+        .chip:hover{background:var(--pink-soft);border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 14px rgba(201,111,151,.18)}
+        .chip .count{font-size:11px;color:var(--ink-soft)}
+        .chip.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+        .chip.active .count{color:#fff}
 
-  /* empty */
-  .empty{color:#5c5a73;font-size:14px;padding:40px 0;text-align:center;border:1px dashed rgba(255,255,255,.1);border-radius:14px;}
+        /* 搜索 */
+        .search-bar{margin:14px 0 24px;position:relative;max-width:360px}
+        .search-bar::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5}
+        #searchInput,#animeSearch,#detailSearch{padding:11px 14px 11px 40px;width:100%;border:1px solid var(--line);border-radius:24px;font-size:15px;background:#fff;transition:border-color .15s,box-shadow .15s}
+        #searchInput:focus,#animeSearch:focus,#detailSearch:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
 
-  /* modal */
-  .mask{position:fixed;inset:0;z-index:200;background:rgba(4,4,10,.86);backdrop-filter:blur(8px);
-    display:none;align-items:center;justify-content:center;padding:20px;}
-  .mask.open{display:flex;}
-  .modal{
-    width:100%;max-width:880px;max-height:88vh;overflow-y:auto;background:#0c0c18;
-    border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:26px;position:relative;
-  }
-  .modal-close{position:absolute;top:14px;right:18px;font-size:22px;color:#7d7b96;cursor:pointer;line-height:1;}
-  .modal-close:hover{color:#fff;}
-  .modal h3{font-size:20px;margin-bottom:6px;}
-  .modal .m-sub{color:var(--gold);font-size:12px;letter-spacing:.18em;margin-bottom:18px;}
-  .thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:18px;}
-  .thumb-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#15152a;transition:.2s;}
-  .thumb-grid img:hover{opacity:.82;}
-  .anime-block{margin-top:22px;}
-  .anime-block h4{font-size:14px;color:#cfcbe8;margin-bottom:4px;}
+        /* 卡片网格 */
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 3px 10px rgba(180,150,190,.1);cursor:pointer;position:relative}
+        .card::after{content:"✦";position:absolute;top:12px;right:14px;font-size:14px;color:var(--pink);opacity:.5;transition:opacity .2s,transform .2s;z-index:1}
+        .card:hover::after{opacity:1;transform:rotate(20deg)}
+        .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(180,150,190,.22);border-color:var(--pink)}
+        .card:hover .card-media{filter:brightness(1.03)}
+        .card-media{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--blue-soft)}
+        .card-media.ph{display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:12px}
+        .card-body{padding:16px}
+        .card-body h3{font-size:17px;margin-bottom:6px}
+        .card-body .card-sub{font-size:13px;color:var(--accent);margin-bottom:6px}
+        .card-body p{color:var(--ink-soft);font-size:14px;line-height:1.6}
+        .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+        .tag{font-size:12px;padding:4px 11px;border-radius:20px;background:var(--blue-soft);color:var(--nav-text);cursor:pointer;text-decoration:none}
+        .tag.pink{background:var(--pink-soft)}
+        .tag:hover{opacity:.8}
+        .card-foot{font-size:12px;color:var(--ink-soft);margin-top:8px}
+        .detail-go{display:inline-flex;align-items:center;gap:5px;background:var(--blue-soft);color:var(--nav-text);padding:6px 12px;border-radius:16px;font-size:12.5px;margin-top:10px;transition:all .18s}
+        .card:hover .detail-go{background:var(--blue);color:#fff}
+        .anime-other{display:inline-flex;align-items:center;gap:5px;color:var(--accent);cursor:pointer;margin-top:10px;font-weight:600;transition:color .18s}
+        .anime-other::before{content:"✦";font-size:10px}
+        .anime-other:hover{color:var(--pink);text-decoration:underline}
 
-  /* lightbox */
-  .lb{position:fixed;inset:0;z-index:300;background:#000;display:none;align-items:center;justify-content:center;}
-  .lb.open{display:flex;}
-  .lb img{max-width:100vw;max-height:100vh;object-fit:contain;}
-  .lb-close{position:absolute;top:20px;right:24px;color:rgba(255,255,255,.6);font-size:30px;cursor:pointer;line-height:1;z-index:2;}
-  .lb-close:hover{color:#fff;}
-  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:34px;color:rgba(255,255,255,.45);
-    cursor:pointer;padding:20px;user-select:none;z-index:2;}
-  .lb-nav:hover{color:#fff;}
-  .lb-prev{left:6px;} .lb-next{right:6px;}
-  .lb-count{position:absolute;bottom:22px;color:rgba(255,255,255,.5);font-size:13px;letter-spacing:.1em;}
+        /* 视图切换 */
+        .view{display:none}
+        .view.active{display:block}
 
-  footer{border-top:1px solid var(--line);padding:44px 0 60px;text-align:center;position:relative;z-index:1;}
-  footer .f-brand{letter-spacing:.3em;font-size:13px;color:var(--gold);}
-  footer .f-mail{margin-top:14px;color:var(--dim);font-size:13px;}
-  footer .f-mail a{color:var(--dim);text-decoration:none;}
-  footer .f-mail a:hover{color:var(--gold);}
-  footer .f-copy{margin-top:22px;color:#3f3d52;font-size:12px;}
-  .loading{color:#5c5a73;text-align:center;padding:60px 0;font-size:14px;}
-</style>
+        /* 详情页通用 */
+        .detail-back{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:14px;margin-bottom:18px;cursor:pointer}
+        .detail-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 10px rgba(180,150,190,.1)}
+        .detail-media img,.detail-media iframe{width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover;background:var(--blue-soft)}
+        .detail-media iframe{border:none;margin-top:12px}
+        .detail-media .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+        .detail-media .gallery img{aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
+        .detail-info h2{font-size:24px;margin-bottom:8px}
+        .detail-title{font-size:28px;margin:6px 0 22px;color:var(--nav-text)}
+        .detail-info .anime-link{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--nav-text);padding:6px 12px;border-radius:20px;font-size:13px;text-decoration:none;margin:6px 0 14px}
+        .detail-info .anime-link:hover{background:var(--blue)}
+        .detail-info p{margin:6px 0;line-height:1.7}
+        .related{margin-top:26px}
+        .related h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+        .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+        .related-grid .card{max-width:420px}
+        @media (max-width:760px){
+            .related-grid{grid-template-columns:1fr}
+            .related-grid .card{max-width:none}
+        }
+        .anime-group{margin-bottom:26px}
+        .anime-group h4{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+        .anime-group h4 .star{color:var(--accent)}
+        .anime-group .related-grid{margin-bottom:4px}
+
+        /* 联系 */
+        .contact-box{background:linear-gradient(115deg,var(--pink),var(--blue) 130%);border-radius:18px;padding:34px;text-align:center;color:var(--nav-text);box-shadow:0 8px 22px rgba(150,120,160,.16)}
+        .contact-box h2{margin-bottom:10px}
+        .contact-box p{opacity:.85}
+        .contact-box .contact-line{margin-top:14px;font-weight:600;word-break:break-all}
+
+        footer{padding:24px 0;text-align:center;color:var(--ink-soft);font-size:12px;position:relative}
+        footer::before{content:"✦ ✦ ✦";display:block;color:var(--purple);opacity:.7;letter-spacing:12px;margin-bottom:8px;font-size:12px}
+        footer .star{color:var(--pink)}
+
+        /* 预览弹层 */
+        .preview-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-right:32px}
+        .preview-head .star{color:var(--accent)}
+        .preview-head h3{font-size:19px;color:var(--nav-text)}
+        .preview-video{margin-bottom:14px}
+        .preview-video iframe{width:100%;border:none;border-radius:14px;aspect-ratio:16/9;background:var(--blue-soft)}
+        .preview-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+        .preview-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;transition:transform .18s,box-shadow .18s}
+        .preview-gallery img:hover{transform:scale(1.03);box-shadow:0 8px 20px rgba(180,150,190,.28)}
+        .preview-empty{color:var(--ink-soft);text-align:center;padding:30px 0}
+
+        /* 灯箱（全屏相册式，纯滑动） */
+        .lightbox{display:none;position:fixed;inset:0;z-index:400;background:rgba(20,12,18,.94);touch-action:pan-y}
+        .lightbox.open{display:block}
+        .lightbox-box{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+        .lightbox-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+        .lightbox-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;opacity:.8;z-index:3;pointer-events:none}
+        .lightbox-close{position:absolute;top:16px;right:18px;color:#fff;font-size:26px;cursor:pointer;z-index:3;opacity:.6;line-height:1;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+        .lightbox-close:hover{opacity:1;background:rgba(255,255,255,.15)}
+        @media (max-width:760px){
+            .detail-wrap{grid-template-columns:1fr}
+            #searchInput,#animeSearch{font-size:16px}
+            .detail-media .gallery{grid-template-columns:repeat(2,1fr)}
+            .preview-gallery{grid-template-columns:repeat(2,1fr)}
+        }
+    </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
 
-<header>
-  <div class="wrap nav">
-    <div class="brand">
-      <svg viewBox="0 0 24 24"><path d="M12 2l2.7 6.4L21 9.2l-5 4.4 1.6 6.6L12 16.8 6.4 20.2 8 13.6 3 9.2l6.3-.8z" fill="#e8c37a"/></svg>
-      <span>QIXING EDIT</span>
+<header class="header">
+    <div class="container">
+        <div class="identity">
+            <img class="avatar" id="avatarImg" src="" alt="头像" style="display:none">
+            <div class="id-text">
+                <div class="brand" id="brandName">七星</div>
+                <div class="alias-line" id="brandAlias">别名：Seven</div>
+                <div class="sub" id="idSub"></div>
+            </div>
+        </div>
+        <div class="platforms" id="platforms"></div>
+        <nav class="nav" id="mainNav">
+            <a data-target="home">首页</a>
+            <a data-target="material">素材群</a>
+            <a data-target="color">调色库</a>
+            <a data-target="repair">画质修复</a>
+            <a data-target="contact">联系接单</a>
+        </nav>
     </div>
-    <nav class="nav-links">
-      <a href="#cc">调色预设</a>
-      <a href="#price">定制报价</a>
-      <a href="#contact">联系</a>
-    </nav>
-  </div>
 </header>
 
-<div class="wrap">
-  <div class="hero">
-    <div class="seven"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-    <h1 class="title" id="heroTitle">七星调色</h1>
-    <div class="subtitle" id="heroSub">QIXING EDIT</div>
-    <p class="intro" id="heroIntro">正在加载站点内容…</p>
-    <div class="cta">
-      <a href="#cc" class="btn btn-gold">浏览调色预设</a>
-      <a href="#price" class="btn btn-ghost">查看报价</a>
-    </div>
-  </div>
+<!-- ===== 列表视图 ===== -->
+<div id="view-list" class="view active">
+
+    <section id="home" class="hero">
+        <span class="deco" style="left:10%;top:8%;font-size:20px">★</span>
+        <span class="deco" style="right:12%;top:18%;font-size:14px">✦</span>
+        <span class="deco" style="left:22%;bottom:6%;font-size:12px">✧</span>
+        <span class="dot" style="left:18%;top:30%"></span>
+        <span class="dot" style="right:20%;bottom:24%;background:var(--purple)"></span>
+        <div class="container">
+            <h2><span class="star">★</span> 业务预览 <span class="star">★</span></h2>
+        </div>
+    </section>
+
+    <!-- 素材群 -->
+    <section id="material" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2><span class="star">★</span> <span id="materialTitle">素材群</span></h2>
+                <p id="materialDesc">群内素材预览如下。</p>
+            </div>
+            <div class="grid" id="materialList"></div>
+        </div>
+    </section>
+
+    <!-- 调色库 -->
+    <section id="color" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2><span class="star">★</span> <span id="colorTitle">调色库</span></h2>
+            </div>
+
+            <div class="price-bar" id="priceBar">
+                <div class="price-items" id="priceItems"></div>
+                <div class="note" id="priceNote"></div>
+            </div>
+
+            <div class="chip-group">
+                <div class="chip-label">调色类型</div>
+                <div class="chips" id="typeChips"></div>
+            </div>
+            <div class="chip-group">
+                <div class="chips" id="allChipWrap"></div>
+            </div>
+            <div class="chip-group">
+                <div class="chip-label">按动漫选择</div>
+                <div class="chips" id="animeChips"></div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="搜索调色名称 / 动漫...">
+            </div>
+            <div class="grid" id="colorList"></div>
+        </div>
+    </section>
+
+    <!-- 修复 -->
+    <section id="repair" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2><span class="star">★</span> <span id="repairTitle">画质修复</span></h2>
+                <p id="repairDesc"></p>
+            </div>
+            <div class="grid" id="repairList"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-box">
+                <h2 id="contactTitle">★ 联系接单</h2>
+                <p id="contactText">网站展示的工期、价格、预览仅供参考，具体以聊天确认为准。</p>
+                <div class="contact-line" id="contactLine"></div>
+            </div>
+        </div>
+    </section>
 </div>
 
-<section id="cc">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2><span>01</span>调色预设 CC</h2>
-      <p>点击任意卡片查看预览图集</p>
+<!-- ===== 素材群详情视图 ===== -->
+<div id="view-material" class="view">
+    <div class="container" style="padding-top:34px">
+        <a class="detail-back" id="materialBackBtn">← 返回素材群</a>
+        <div class="detail-wrap">
+            <div class="detail-media" id="materialDetailMedia"></div>
+            <div class="detail-info" id="materialDetailInfo"></div>
+        </div>
     </div>
-    <div class="grid" id="ccGrid"><div class="loading">加载中…</div></div>
-  </div>
-</section>
-
-<section id="price">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2><span>02</span>定制报价</h2>
-      <p>按视频时长与调色难度计价</p>
-    </div>
-    <div class="price-grid" id="priceGrid"><div class="loading">加载中…</div></div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="f-brand">QIXING EDIT · 七星</div>
-    <div class="f-mail" id="contactLine">联系方式待填写</div>
-    <div class="f-copy">© <span id="year"></span> QIXING EDIT. All rights reserved.</div>
-  </div>
-</footer>
-
-<!-- CC 详情 -->
-<div class="mask" id="ccMask">
-  <div class="modal">
-    <div class="modal-close" data-close="ccMask">✕</div>
-    <h3 id="mTitle">—</h3>
-    <div class="m-sub" id="mSub">CC PRESET</div>
-    <p style="color:#8b89a4;font-size:14px;line-height:1.9;" id="mDesc"></p>
-    <div id="mGallery"></div>
-  </div>
 </div>
 
-<!-- 全屏灯箱 -->
-<div class="lb" id="lb">
-  <div class="lb-close" onclick="closeLb()">✕</div>
-  <div class="lb-nav lb-prev" onclick="lbStep(-1)">‹</div>
-  <img id="lbImg" alt="" />
-  <div class="lb-nav lb-next" onclick="lbStep(1)">›</div>
-  <div class="lb-count" id="lbCount"></div>
+<!-- ===== 调色详情视图 ===== -->
+<div id="view-detail" class="view">
+    <div class="container" style="padding-top:34px">
+        <a class="detail-back" id="backBtn">← 返回调色库</a>
+        <div class="search-bar">
+            <input type="text" id="detailSearch" placeholder="搜索动漫名字...">
+        </div>
+        <h2 class="detail-title" id="detailTitle">七星CC1</h2>
+        <div id="detailGroups"></div>
+    </div>
+</div>
+
+<!-- ===== 动漫分类视图 ===== -->
+<div id="view-anime" class="view">
+    <div class="container" style="padding-top:34px">
+        <a class="detail-back" id="animeBackBtn">← 返回调色库</a>
+        <div class="section-head">
+            <h2><span class="star">★</span> <span id="animeTitle"></span></h2>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="animeSearch" placeholder="搜索该动漫下的调色...">
+        </div>
+        <div class="grid" id="animeList"></div>
+        <div class="related">
+            <h3><span class="star" style="color:var(--accent)">★</span> 其他动漫同款调色</h3>
+            <div class="chips" id="animeRelatedList"></div>
+        </div>
+    </div>
+</div>
+
+<footer id="siteFooter"><span class="star">★</span> 七星 Seven · 仅供业务预览展示</footer>
+
+<!-- ===== 预览详情视图（独立界面） ===== -->
+<div id="view-preview" class="view">
+    <div class="container" style="padding-top:34px">
+        <a class="detail-back" id="previewBackBtn">← 返回</a>
+        <div class="preview-head">
+            <span class="star">✦</span>
+            <div>
+                <h3 id="previewTitle"></h3>
+            </div>
+        </div>
+        <div class="preview-body" id="previewBody"></div>
+    </div>
+</div>
+
+<!-- 全屏相册灯箱 -->
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">×</span>
+    <div class="lightbox-box"><img id="lightboxImg" src="" alt=""></div>
+    <div class="lightbox-count" id="lightboxCount"></div>
 </div>
 
 <script>
-/* ---------- 星空 ---------- */
-(function(){
-  const c = document.getElementById('stars'), x = c.getContext('2d');
-  let w, h, pts = [];
-  function init(){
-    w = c.width = innerWidth; h = c.height = innerHeight;
-    pts = Array.from({length: Math.min(190, Math.floor(w*h/9000))}, () => ({
-      x: Math.random()*w, y: Math.random()*h,
-      r: Math.random()*1.3 + .25,
-      a: Math.random()*.6 + .12,
-      s: Math.random()*.012 + .003,
-      d: Math.random()*Math.PI*2
-    }));
-  }
-  function loop(){
-    x.clearRect(0,0,w,h);
-    for(const p of pts){
-      p.d += p.s;
-      const al = p.a * (0.55 + 0.45*Math.sin(p.d));
-      x.beginPath();
-      x.fillStyle = 'rgba(226,220,255,' + al.toFixed(3) + ')';
-      x.arc(p.x, p.y, p.r, 0, 6.284);
-      x.fill();
+// ================= 基础工具 =================
+const PAGES_PREFIX = "/seven-site";
+
+// 兼容 github.io 子路径 与 以后换成自己的域名（根目录）
+function assetUrl(src){
+    if (!src) return "";
+    src = String(src).trim();
+    if (/^(https?:|data:|blob:)/i.test(src)) return src;
+    if (src.charAt(0) !== "/") return src;
+    if (location.hostname.endsWith("github.io")) return src;
+    return src.indexOf(PAGES_PREFIX + "/") === 0 ? src.slice(PAGES_PREFIX.length) : src;
+}
+function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function galleryOf(obj){
+    const g = obj && obj.gallery;
+    if (!g) return [];
+    return (Array.isArray(g) ? g : [g]).map(x => (x && typeof x === "object") ? (x.image || x.url || "") : x).map(assetUrl).filter(Boolean);
+}
+async function loadJSON(path, fallback){
+    try{
+        const res = await fetch(path + "?v=" + Date.now(), {cache:"no-store"});
+        if (!res.ok) throw new Error(res.status);
+        return await res.json();
+    }catch(e){
+        return fallback;
     }
-    requestAnimationFrame(loop);
-  }
-  addEventListener('resize', init);
-  init(); loop();
+}
+
+// ================= 数据 =================
+let SITE = {};
+let PRICES = [];
+let CCS = [];       // 调色预设（总列表）
+let ANIMES = [];    // 每套预设 × 每个动漫的预览
+let MATERIALS = []; // 素材群
+let REPAIRS = [];   // 画质修复
+
+async function loadAll(){
+    const [site, pricing, cc, anime, material, repair] = await Promise.all([
+        loadJSON("./data/site.json", {}),
+        loadJSON("./data/pricing.json", {items:[]}),
+        loadJSON("./data/cc_list.json", {items:[]}),
+        loadJSON("./data/anime_list.json", {items:[]}),
+        loadJSON("./data/material_list.json", {items:[]}),
+        loadJSON("./data/repair_list.json", {items:[]})
+    ]);
+    SITE = site || {};
+    PRICES = (pricing && pricing.items) || [];
+    CCS = ((cc && cc.items) || []).map(x => ({
+        title: (x.title || x.name || "").trim(),
+        category: (x.category || "").trim(),
+        cover: assetUrl(x.cover || "")
+    })).filter(x => x.title);
+    ANIMES = ((anime && anime.items) || []).map(x => ({
+        preset: (x.preset || x.cc || "").trim(),
+        anime: (x.anime || "").trim(),
+        cover: assetUrl(x.cover || ""),
+        videoEmbed: (x.videoEmbed || "").trim(),
+        gallery: galleryOf(x)
+    })).filter(x => x.preset && x.anime);
+    MATERIALS = ((material && material.items) || []).map((x,i) => ({
+        idx: i,
+        name: (x.name || x.title || "").trim(),
+        desc: x.desc || "",
+        cover: assetUrl(x.cover || ""),
+        videoEmbed: (x.videoEmbed || "").trim(),
+        gallery: galleryOf(x)
+    })).filter(x => x.name);
+    REPAIRS = ((repair && repair.items) || []).map((x,i) => ({
+        idx: i,
+        title: (x.title || x.name || "").trim(),
+        desc: x.desc || "",
+        cover: assetUrl(x.cover || ""),
+        note: x.note || "",
+        gallery: galleryOf(x)
+    })).filter(x => x.title);
+}
+
+// ================= 视图切换 =================
+const viewList = document.getElementById("view-list");
+const views = ["view-material","view-detail","view-anime","view-preview"];
+function show(id){
+    viewList.classList.toggle("active", id === "view-list");
+    views.forEach(v => document.getElementById(v).classList.toggle("active", v === id));
+    window.scrollTo({top:0});
+}
+function showList(){ show("view-list"); }
+
+// ================= 全局文案 =================
+function setText(id, val){ const el = document.getElementById(id); if(!el) return; el.textContent = val || ""; }
+function renderSite(){
+    document.getElementById("brandName").textContent = SITE.brand || "七星";
+    document.getElementById("brandAlias").textContent = SITE.alias ? ("别名：" + SITE.alias) : "";
+    document.getElementById("idSub").textContent = SITE.sub || "";
+    const av = assetUrl(SITE.avatar || "");
+    if (av){ const img = document.getElementById("avatarImg"); img.src = av; img.style.display = ""; }
+
+    const plats = Array.isArray(SITE.platforms) ? SITE.platforms : [];
+    document.getElementById("platforms").innerHTML = plats.filter(p => p && (p.name || p.handle)).map(p => `
+        <a class="platform" href="${esc(p.url || "#")}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg>
+            <span>${esc(p.name || "")}${p.handle ? " · " + esc(p.handle) : ""}</span>
+        </a>`).join("");
+
+    setText("materialTitle", SITE.materialTitle || "素材群");
+    setText("materialDesc", SITE.materialDesc || "");
+    setText("colorTitle", SITE.colorTitle || "调色库");
+    setText("repairTitle", SITE.repairTitle || "画质修复");
+    setText("repairDesc", SITE.repairDesc || "");
+    setText("contactTitle", SITE.contactTitle || "★ 联系接单");
+    setText("contactText", SITE.contactText || "");
+    const cl = document.getElementById("contactLine");
+    cl.textContent = SITE.contact || "";
+    cl.style.display = SITE.contact ? "" : "none";
+    if (SITE.footerText){
+        document.getElementById("siteFooter").innerHTML = '<span class="star">★</span> ' + esc(SITE.footerText);
+    }
+}
+
+function renderPrices(){
+    const box = document.getElementById("priceItems");
+    if (!PRICES.length){
+        document.getElementById("priceBar").style.display = "none";
+        return;
+    }
+    box.innerHTML = PRICES.map(p => `<div class="price-item"><b>${esc(p.price || p.value || "")}</b><span>${esc(p.name || p.label || "")}</span></div>`).join("");
+    document.getElementById("priceNote").textContent = SITE.priceNote || "";
+}
+
+// ================= 卡片 =================
+function cardHTML(item){
+    const media = item.cover
+        ? `<img class="card-media" src="${esc(item.cover)}" alt="" loading="lazy">`
+        : `<div class="card-media ph">暂无封面</div>`;
+    return `
+        <div class="card">
+            ${media}
+            <div class="card-body">
+                <h3>${esc(item.title || item.name || "")}</h3>
+                ${item.sub ? `<p class="card-sub">${esc(item.sub)}</p>` : ""}
+                <p>${esc(item.desc || "")}</p>
+                ${item.note ? `<div class="card-foot">${esc(item.note)}</div>` : ""}
+            </div>
+        </div>`;
+}
+
+function sortByPinyin(arr){
+    return [...arr].sort((a,b) => String(a).localeCompare(String(b), "zh-Hans-CN"));
+}
+
+// ================= 预览 / 灯箱 =================
+const previewBody = document.getElementById("previewBody");
+const previewTitle = document.getElementById("previewTitle");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCount = document.getElementById("lightboxCount");
+let previewReturn = "view-list";
+let lbList = [], lbIndex = 0;
+
+function openPreview(item, title, returnView){
+    previewTitle.textContent = title || "预览";
+    previewReturn = returnView || "view-list";
+    const parts = [];
+    if (item.videoEmbed){
+        const v = item.videoEmbed;
+        parts.push(`<div class="preview-video">${/^https?:/.test(v) ? `<iframe src="${esc(v)}" allowfullscreen></iframe>` : `<video src="${esc(v)}" controls style="width:100%;border-radius:14px"></video>`}</div>`);
+    }
+    const imgs = [];
+    if (item.cover) imgs.push(item.cover);
+    imgs.push(...(item.gallery || []));
+    if (imgs.length){
+        parts.push(`<div class="preview-gallery">${imgs.map((src,i) => `<img src="${esc(src)}" data-lb="${i}" loading="lazy">`).join("")}</div>`);
+    }
+    previewBody.innerHTML = parts.join("") || `<p class="preview-empty">暂无预览素材。</p>`;
+    lbList = imgs;
+    previewBody.querySelectorAll("[data-lb]").forEach(im => im.onclick = () => openLightbox(Number(im.dataset.lb)));
+    show("view-preview");
+}
+document.getElementById("previewBackBtn").onclick = () => show(previewReturn || "view-list");
+
+function openLightbox(i){ lbIndex = i; renderLightbox(); lightbox.classList.add("open"); }
+function renderLightbox(){
+    lightboxImg.src = lbList[lbIndex];
+    lightboxCount.textContent = `${lbIndex+1} / ${lbList.length}`;
+}
+function closeLightbox(){ lightbox.classList.remove("open"); }
+function lbPrev(){ lbIndex = (lbIndex-1+lbList.length) % lbList.length; renderLightbox(); }
+function lbNext(){ lbIndex = (lbIndex+1) % lbList.length; renderLightbox(); }
+document.getElementById("lightboxClose").onclick = closeLightbox;
+lightbox.onclick = e => { if (e.target === lightbox || e.target.classList.contains("lightbox-box")) closeLightbox(); };
+document.addEventListener("keydown", e => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") lbPrev();
+    if (e.key === "ArrowRight") lbNext();
+});
+let touchX = null;
+lightbox.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, {passive:true});
+lightbox.addEventListener("touchend", e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50){ dx < 0 ? lbNext() : lbPrev(); }
+    touchX = null;
+}, {passive:true});
+
+// ================= 素材群 =================
+function renderMaterials(){
+    const wrap = document.getElementById("materialList");
+    if (!MATERIALS.length){
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">还没有素材群，登录后台添加即可。</p>`;
+        return;
+    }
+    wrap.innerHTML = MATERIALS.map((m,i) => `
+        <div class="card" data-idx="${i}">
+            ${m.cover ? `<img class="card-media" src="${esc(m.cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+            <div class="card-body">
+                <h3>${esc(m.name)}</h3>
+                <p>${esc(m.desc)}</p>
+                <div class="meta"><span class="tag">${m.gallery.length} 张预览</span></div>
+            </div>
+        </div>`).join("");
+    wrap.querySelectorAll(".card").forEach(el => el.onclick = () => openMaterial(Number(el.dataset.idx)));
+}
+
+function openMaterial(idx){
+    const d = MATERIALS[idx];
+    if (!d) return;
+    const imgs = [];
+    if (d.cover) imgs.push(d.cover);
+    imgs.push(...d.gallery);
+    document.getElementById("materialDetailMedia").innerHTML =
+        (d.videoEmbed ? (/^https?:/.test(d.videoEmbed) ? `<iframe src="${esc(d.videoEmbed)}" allowfullscreen></iframe>` : `<video src="${esc(d.videoEmbed)}" controls style="width:100%;border-radius:12px"></video>`) : "") +
+        (imgs.length ? `<div class="gallery">${imgs.map((g,i) => `<img src="${esc(g)}" data-g="${i}" loading="lazy">`).join("")}</div>` : "");
+    document.getElementById("materialDetailInfo").innerHTML = `
+        <h2>★ ${esc(d.name)}</h2>
+        <p>${esc(d.desc)}</p>`;
+    document.querySelectorAll("#materialDetailMedia [data-g]").forEach(im => {
+        im.onclick = () => { lbList = imgs; openLightbox(Number(im.dataset.g)); };
+    });
+    show("view-material");
+}
+
+// ================= 修复 =================
+function renderRepairs(){
+    const wrap = document.getElementById("repairList");
+    if (!REPAIRS.length){
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">暂无修复案例，登录后台添加即可。</p>`;
+        return;
+    }
+    wrap.innerHTML = REPAIRS.map((r,i) => cardHTML({title:r.title, desc:r.desc, cover:r.cover, note:r.note}).replace('class="card"', `class="card" data-idx="${i}"`)).join("");
+    wrap.querySelectorAll(".card").forEach(el => el.onclick = () => {
+        const r = REPAIRS[Number(el.dataset.idx)];
+        openPreview(r, r.title, "view-list");
+    });
+}
+
+// ================= 调色库 =================
+let activeCategory = "all";
+let currentPreset = null;
+
+function animesOfPreset(title){ return ANIMES.filter(x => x.preset === title); }
+function presetsOfAnime(anime){ return ANIMES.filter(x => x.anime === anime); }
+function presetByTitle(title){ return CCS.find(p => p.title === title); }
+
+function renderChips(){
+    const cats = ["all", ...new Set(CCS.map(p => p.category).filter(Boolean))];
+    document.getElementById("typeChips").innerHTML = cats.map(c =>
+        `<a class="chip ${activeCategory === c ? "active" : ""}" data-cat="${esc(c)}">${c === "all" ? "全部类型" : esc(c)}</a>`).join("");
+    document.querySelectorAll("#typeChips .chip").forEach(c => c.onclick = () => {
+        activeCategory = c.dataset.cat; renderChips(); filterPresets();
+    });
+
+    const allAnimes = sortByPinyin([...new Set(ANIMES.map(x => x.anime))]);
+    document.getElementById("allChipWrap").innerHTML =
+        `<a class="chip" data-anime-mode="reset">全部CC <span class="count">${CCS.length}</span></a>`;
+    document.querySelector("#allChipWrap .chip").onclick = () => { activeCategory = "all"; document.getElementById("searchInput").value = ""; renderChips(); filterPresets(); };
+
+    document.getElementById("animeChips").innerHTML = allAnimes.map(t =>
+        `<a class="chip" data-anime="${esc(t)}">${esc(t)}</a>`).join("") || `<span style="font-size:13px;color:var(--ink-soft)">后台添加预览后这里会出现动漫</span>`;
+    document.querySelectorAll("#animeChips .chip").forEach(c => c.onclick = () => openAnime(c.dataset.anime));
+}
+
+function renderPresetGrid(list){
+    const wrap = document.getElementById("colorList");
+    if (!list.length){
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">还没有调色预设，登录后台添加第一条 CC 即可。</p>`;
+        return;
+    }
+    wrap.innerHTML = list.map(p => `
+        <div class="card" data-title="${esc(p.title)}">
+            ${p.cover ? `<img class="card-media" src="${esc(p.cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+            <div class="card-body">
+                <h3>${esc(p.title)}</h3>
+                <p class="card-sub">${esc(p.category)}</p>
+                <div class="detail-go">查看全部预览</div>
+            </div>
+        </div>`).join("");
+    wrap.querySelectorAll(".card").forEach(el => el.onclick = () => openPreset(el.dataset.title));
+}
+
+function filterPresets(){
+    const kw = (document.getElementById("searchInput").value || "").toLowerCase();
+    let res = CCS;
+    if (activeCategory !== "all") res = res.filter(p => p.category === activeCategory);
+    if (kw) res = res.filter(p => p.title.toLowerCase().includes(kw) || (p.category || "").toLowerCase().includes(kw));
+    renderPresetGrid(res);
+}
+document.getElementById("searchInput").addEventListener("input", filterPresets);
+
+function openPreset(title){
+    const p = presetByTitle(title) || {title, category:""};
+    currentPreset = p;
+    document.getElementById("detailSearch").value = "";
+    document.getElementById("detailTitle").textContent = p.title;
+    renderDetailGroups(animesOfPreset(p.title));
+    show("view-detail");
+}
+
+function renderDetailGroups(list){
+    const groups = {};
+    list.forEach(i => { (groups[i.anime] = groups[i.anime] || []).push(i); });
+    const tags = sortByPinyin(Object.keys(groups));
+    const wrap = document.getElementById("detailGroups");
+    if (!tags.length){
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">暂无该调色的动漫预览，登录后台在「动漫适配」里添加。</p>`;
+        return;
+    }
+    const presetTitle = (currentPreset && currentPreset.title) || "";
+    wrap.innerHTML = tags.map(t => `
+        <div class="anime-group" data-group="${esc(t)}">
+            <h4><span class="star">✦</span> ${esc(t)}</h4>
+            <div class="related-grid">
+                ${groups[t].map(i => `
+                    <div class="card" data-anime="${esc(i.anime)}">
+                        ${i.cover ? `<img class="card-media" src="${esc(i.cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+                        <div class="card-body">
+                            <div class="detail-go">查看 ${esc(presetTitle)} 全部预览</div>
+                            <div class="card-foot anime-other">${esc(t)} 其他调色</div>
+                        </div>
+                    </div>`).join("")}
+            </div>
+        </div>`).join("");
+
+    tags.forEach(t => {
+        const g = wrap.querySelector(`.anime-group[data-group="${CSS.escape(t)}"]`);
+        if (!g) return;
+        g.querySelectorAll(".card").forEach(card => {
+            card.onclick = e => {
+                if (e.target.closest(".anime-other")){ openAnime(t); return; }
+                const item = ANIMES.find(x => x.anime === t && x.preset === presetTitle);
+                if (item) openPreview(item, `${presetTitle} · ${t}`, "view-detail");
+            };
+        });
+    });
+}
+
+function openAnime(anime, kw){
+    let list = presetsOfAnime(anime);
+    const k = (kw || "").toLowerCase();
+    if (k) list = list.filter(x => x.preset.toLowerCase().includes(k));
+    document.getElementById("animeTitle").textContent = anime;
+    document.getElementById("animeSearch").value = kw || "";
+    document.getElementById("animeList").innerHTML = list.length
+        ? list.map(x => {
+            const p = presetByTitle(x.preset) || {title:x.preset, cover:""};
+            const cover = x.cover || p.cover;
+            return `
+                <div class="card" data-preset="${esc(x.preset)}">
+                    ${cover ? `<img class="card-media" src="${esc(cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+                    <div class="card-body">
+                        <h3>${esc(x.preset)}</h3>
+                        <p>${p.category ? esc(p.category) : ""}</p>
+                        <div class="detail-go">查看全部预览</div>
+                    </div>
+                </div>`;
+        }).join("")
+        : `<p style="color:var(--ink-soft)">该动漫暂无匹配调色。</p>`;
+    document.querySelectorAll("#animeList .card").forEach(card => {
+        card.onclick = () => openPreset(card.dataset.preset);
+    });
+
+    const others = sortByPinyin([...new Set(ANIMES.filter(x => x.anime !== anime).map(x => x.anime))]);
+    document.getElementById("animeRelatedList").innerHTML = others.length
+        ? others.map(t => `<a class="chip" data-anime="${esc(t)}">${esc(t)}</a>`).join("")
+        : `<p style="color:var(--ink-soft)">暂无其他动漫。</p>`;
+    document.querySelectorAll("#animeRelatedList .chip").forEach(c => c.onclick = () => openAnime(c.dataset.anime));
+    show("view-anime");
+}
+
+document.getElementById("animeSearch").addEventListener("input", e => {
+    openAnime(document.getElementById("animeTitle").textContent, e.target.value);
+});
+document.getElementById("detailSearch").addEventListener("input", e => {
+    const kw = e.target.value.toLowerCase();
+    renderDetailGroups(animesOfPreset((currentPreset && currentPreset.title) || "").filter(x => !kw || x.anime.toLowerCase().includes(kw)));
+});
+
+// 顶部导航
+document.getElementById("mainNav").addEventListener("click", e => {
+    const link = e.target.closest("a[data-target]");
+    if (!link) return;
+    e.preventDefault();
+    showList();
+    const target = link.dataset.target;
+    if (target === "home"){ window.scrollTo({top:0, behavior:"smooth"}); return; }
+    const el = document.getElementById(target);
+    if (el) setTimeout(() => el.scrollIntoView({behavior:"smooth"}), 60);
+});
+
+document.getElementById("backBtn").onclick = showList;
+document.getElementById("animeBackBtn").onclick = showList;
+document.getElementById("materialBackBtn").onclick = showList;
+
+// ================= 启动 =================
+(async function init(){
+    await loadAll();
+    renderSite();
+    renderPrices();
+    renderMaterials();
+    renderRepairs();
+    renderChips();
+    filterPresets();
 })();
-
-/* ---------- 数据加载 ---------- */
-const BUST = '?v=' + Date.now();
-async function getJSON(path, fallback){
-  try{
-    const r = await fetch('./' + path + BUST, {cache:'no-store'});
-    if(!r.ok) throw 0;
-    return await r.json();
-  }catch(e){ return fallback; }
-}
-
-let DATA = { site:{}, cc:[], anime:[], price:[] };
-
-async function boot(){
-  const [site, cc, anime, price] = await Promise.all([
-    getJSON('data/site.json', {}),
-    getJSON('data/cc_list.json', {items:[]}),
-    getJSON('data/anime_list.json', {items:[]}),
-    getJSON('data/pricing.json', {items:[]})
-  ]);
-
-  DATA.site  = site || {};
-  DATA.cc    = (cc.items || []).filter(i => i && i.name);
-  DATA.anime = (anime.items || []).filter(i => i && i.name);
-  DATA.price = (price.items || []).filter(i => i && i.name);
-
-  // 站点信息
-  const s = DATA.site;
-  document.title = (s.title || '七星') + ' | QIXING EDIT';
-  if(s.hero_title) document.getElementById('heroTitle').textContent = s.hero_title;
-  if(s.hero_sub)   document.getElementById('heroSub').textContent   = s.hero_sub;
-  if(s.intro)      document.getElementById('heroIntro').textContent = s.intro;
-  if(s.contact){
-    document.getElementById('contactLine').innerHTML =
-      '联系：<a href="mailto:' + s.contact + '">' + s.contact + '</a>';
-  }
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  renderCC();
-  renderPrice();
-}
-
-function img(src, name){
-  if(src) return src;
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">' +
-    '<rect width="640" height="360" fill="#15152a"/>' +
-    '<text x="320" y="188" fill="#3f3d58" font-size="20" font-family="sans-serif" text-anchor="middle">' +
-    (name || 'NO IMAGE').replace(/[<>&]/g,'') + '</text></svg>';
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
-function renderCC(){
-  const box = document.getElementById('ccGrid');
-  if(!DATA.cc.length){
-    box.innerHTML = '<div class="empty">还没有调色预设，登录后台添加第一条 CC 即可。</div>';
-    return;
-  }
-  box.innerHTML = '';
-  DATA.cc.forEach((item, i) => {
-    const el = document.createElement('div');
-    el.className = 'cc-card';
-    const cnt = DATA.anime.filter(a => (a.cc || '') === item.name).length;
-    el.innerHTML =
-      '<img class="cc-cover" loading="lazy" src="' + img(item.cover, item.name) + '" alt="' + (item.name||'') + '">' +
-      '<div class="cc-body">' +
-        '<div class="cc-name"><span>' + (item.name||'') + '</span><em>' + (cnt ? cnt + ' 组样片' : '') + '</em></div>' +
-        '<div class="cc-desc">' + (item.desc || '暂无简介') + '</div>' +
-      '</div>';
-    el.onclick = () => openCC(item);
-    box.appendChild(el);
-  });
-}
-
-function renderPrice(){
-  const box = document.getElementById('priceGrid');
-  if(!DATA.price.length){
-    box.innerHTML = '<div class="empty">还没有报价条目，登录后台添加即可。</div>';
-    return;
-  }
-  box.innerHTML = '';
-  DATA.price.forEach(p => {
-    const el = document.createElement('div');
-    el.className = 'price-card' + (p.hot ? ' hot' : '');
-    el.innerHTML =
-      '<div class="p-name">' + (p.name||'') + '</div>' +
-      '<div class="p-price">' + (p.price||'') + '<small>' + (p.unit||'元') + '</small></div>' +
-      '<div class="p-note">' + (p.note||'') + '</div>';
-    box.appendChild(el);
-  });
-}
-
-/* ---------- CC 详情 ---------- */
-function openCC(item){
-  document.getElementById('mTitle').textContent = item.name || '';
-  document.getElementById('mSub').textContent = 'CC PRESET';
-  document.getElementById('mDesc').textContent = item.desc || '';
-
-  const g = document.getElementById('mGallery');
-  g.innerHTML = '';
-  const list = DATA.anime.filter(a => (a.cc || '') === item.name);
-
-  if(!list.length){
-    g.innerHTML = '<div class="empty" style="margin-top:20px">这套 CC 还没有上传样片</div>';
-  } else {
-    list.forEach(a => {
-      const blk = document.createElement('div');
-      blk.className = 'anime-block';
-      const imgs = (a.gallery || []).map(g2 => typeof g2 === 'string' ? g2 : (g2.image || ''))
-                    .filter(Boolean);
-      blk.innerHTML = '<h4>' + (a.name||'') + '</h4>' +
-        '<div class="thumb-grid">' +
-        imgs.map(src => '<img loading="lazy" src="' + src + '" alt="">').join('') +
-        '</div>';
-      g.appendChild(blk);
-    });
-    g.querySelectorAll('.thumb-grid img').forEach(im => {
-      im.onclick = () => {
-        const all = Array.from(g.querySelectorAll('.thumb-grid img')).map(x => x.src);
-        openLb(all, all.indexOf(im.src));
-      };
-    });
-  }
-  document.getElementById('ccMask').classList.add('open');
-}
-
-/* ---------- 灯箱 ---------- */
-let LB = { list: [], i: 0, sx: 0 };
-function openLb(list, i){
-  LB.list = list; LB.i = i;
-  paintLb();
-  document.getElementById('lb').classList.add('open');
-}
-function paintLb(){
-  document.getElementById('lbImg').src = LB.list[LB.i];
-  document.getElementById('lbCount').textContent = (LB.i+1) + ' / ' + LB.list.length;
-}
-function lbStep(d){
-  if(!LB.list.length) return;
-  LB.i = (LB.i + d + LB.list.length) % LB.list.length;
-  paintLb();
-}
-function closeLb(){
-  document.getElementById('lb').classList.remove('open');
-}
-
-document.addEventListener('keydown', e => {
-  const open = document.getElementById('lb').classList.contains('open');
-  if(!open) return;
-  if(e.key === 'Escape') closeLb();
-  if(e.key === 'ArrowLeft') lbStep(-1);
-  if(e.key === 'ArrowRight') lbStep(1);
-});
-
-document.getElementById('lb').addEventListener('touchstart', e => { LB.sx = e.touches[0].clientX; });
-document.getElementById('lb').addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - LB.sx;
-  if(Math.abs(dx) > 45) lbStep(dx > 0 ? -1 : 1);
-});
-
-/* ---------- 关闭 ---------- */
-document.querySelectorAll('[data-close]').forEach(el => {
-  el.onclick = () => document.getElementById(el.dataset.close).classList.remove('open');
-});
-document.querySelectorAll('.mask').forEach(m => {
-  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
-});
-
-boot();
 </script>
 </body>
 </html>
