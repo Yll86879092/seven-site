@@ -143,6 +143,13 @@
         .contact-qr img{width:170px;height:170px;object-fit:contain;background:#fff;padding:8px;border-radius:14px;box-shadow:0 4px 14px rgba(150,120,160,.22);display:block}
         .contact-qr span{font-size:12px;opacity:.75}
 
+        .detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+        .detail-meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink-soft)}
+        .detail-meta span b{color:var(--accent);font-weight:700}
+        .card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+        .card-meta em{font-style:normal;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:#46617f}
+        .card-meta em.p{background:var(--pink-soft);color:#a75576;font-weight:600}
+        .detail-video:empty{display:none}
         footer{padding:24px 0;text-align:center;color:var(--ink-soft);font-size:12px;position:relative}
         footer::before{content:"✦ ✦ ✦";display:block;color:var(--purple);opacity:.7;letter-spacing:12px;margin-bottom:8px;font-size:12px}
         footer .star{color:var(--pink)}
@@ -286,6 +293,8 @@
             <input type="text" id="detailSearch" placeholder="搜索动漫名字...">
         </div>
         <h2 class="detail-title" id="detailTitle">七星CC1</h2>
+        <div class="detail-meta" id="detailMeta"></div>
+        <div class="detail-video" id="detailVideo"></div>
         <div id="detailGroups"></div>
     </div>
 </div>
@@ -384,8 +393,12 @@ async function loadAll(){
     CCS = ((cc && cc.items) || []).map(x => ({
         title: (x.title || x.name || "").trim(),
         category: (x.category || "").trim(),
-        cover: assetUrl(x.cover || "")
-    })).filter(x => x.title);
+        price: (x.price || "").toString().trim(),
+        duration: (x.duration || "").toString().trim(),
+        cover: assetUrl(x.cover || ""),
+        videoFile: assetUrl(x.videoFile || ""),
+        hidden: !!x.hidden
+    })).filter(x => x.title && !x.hidden);
     ANIMES = ((anime && anime.items) || []).map(x => ({
         preset: (x.preset || x.cc || "").trim(),
         anime: (x.anime || "").trim(),
@@ -393,7 +406,7 @@ async function loadAll(){
         videoEmbed: (x.videoEmbed || "").trim(),
         videoFile: assetUrl(x.videoFile || ""),
         gallery: galleryOf(x)
-    })).filter(x => x.preset && x.anime);
+    })).filter(x => x.preset && x.anime && !x.hidden);
     MATERIALS = ((material && material.items) || []).map((x,i) => ({
         idx: i,
         name: (x.name || x.title || "").trim(),
@@ -402,7 +415,7 @@ async function loadAll(){
         videoEmbed: (x.videoEmbed || "").trim(),
         videoFile: assetUrl(x.videoFile || ""),
         gallery: galleryOf(x)
-    })).filter(x => x.name);
+    })).filter(x => x.name && !x.hidden);
     REPAIRS = ((repair && repair.items) || []).map((x,i) => ({
         idx: i,
         title: (x.title || x.name || "").trim(),
@@ -629,6 +642,7 @@ function renderPresetGrid(list){
             <div class="card-body">
                 <h3>${esc(p.title)}</h3>
                 <p class="card-sub">${esc(p.category)}</p>
+                ${(p.price || p.duration) ? `<div class="card-meta">${p.price ? `<em class="p">${esc(p.price)}</em>` : ""}${p.duration ? `<em>工期 ${esc(p.duration)}</em>` : ""}</div>` : ""}
                 <div class="detail-go">查看全部预览</div>
             </div>
         </div>`).join("");
@@ -649,6 +663,11 @@ function openPreset(title){
     currentPreset = p;
     document.getElementById("detailSearch").value = "";
     document.getElementById("detailTitle").textContent = p.title;
+    document.getElementById("detailMeta").innerHTML =
+        (p.category ? `<span>类型 <b>${esc(p.category)}</b></span>` : "") +
+        (p.price ? `<span>价格 <b>${esc(p.price)}</b></span>` : "") +
+        (p.duration ? `<span>工期 <b>${esc(p.duration)}</b></span>` : "");
+    document.getElementById("detailVideo").innerHTML = p.videoFile ? videoBlock(p.videoFile) : "";
     renderDetailGroups(animesOfPreset(p.title));
     show("view-detail");
 }
