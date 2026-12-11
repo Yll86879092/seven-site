@@ -56,6 +56,7 @@ collections:
           - { label: "素材群说明", name: "materialDesc", widget: "text", required: false }
           - { label: "调色库标题", name: "colorTitle", widget: "string", default: "调色库" }
           - { label: "价格条下方小字", name: "priceNote", widget: "string", required: false }
+          - { label: "工期说明（如 工期：24 小时）", name: "durationNote", widget: "string", required: false }
           - { label: "联系板块标题", name: "contactTitle", widget: "string", default: "★ 联系接单" }
           - { label: "联系板块说明", name: "contactText", widget: "text", required: false }
           - { label: "联系方式（QQ/微信/邮箱）", name: "contact", widget: "string", required: false }
@@ -94,8 +95,6 @@ collections:
             fields:
               - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
               - { label: "调色类型（如 国漫调色）", name: "category", widget: "string", required: false }
-              - { label: "价格（如 3 元/条，可空）", name: "price", widget: "string", required: false }
-              - { label: "工期（如 24 小时）", name: "duration", widget: "string", required: false, default: "24 小时" }
               - { label: "封面图", name: "cover", widget: "image", required: false }
               - { label: "视频文件（MP4，可空）", name: "videoFile", widget: "file", required: false }
               - { label: "隐藏（不显示在前台）", name: "hidden", widget: "boolean", required: false, default: false }
