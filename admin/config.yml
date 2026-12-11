@@ -1,4 +1,4 @@
-# ===== DecapBridge 认证（由 DecapBridge 站点页面自动生成）=====
+# ===== DecapBridge 认证（自动生成，请勿手改）=====
 backend:
   name: git-gateway
   repo: Yll86879092/seven-site
@@ -23,77 +23,139 @@ auth:
 
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 
-# ===== 媒体（图片）存放位置 =====
+# ===== 图片存放 =====
 media_folder: "images/uploads"
 public_folder: "/seven-site/images/uploads"
 
 site_url: https://yll86879092.github.io/seven-site
 
-# ===== 内容集合 =====
+# ===== 内容 =====
 collections:
+  # 1. 站点设置
   - name: "site"
     label: "站点设置"
     files:
       - name: "site"
-        label: "基础信息"
+        label: "品牌与文案"
         file: "data/site.json"
         fields:
-          - { label: "浏览器标题", name: "title", widget: "string" }
-          - { label: "首页大标题", name: "hero_title", widget: "string" }
-          - { label: "首页副标题（英文）", name: "hero_sub", widget: "string", required: false }
-          - { label: "首页简介", name: "intro", widget: "text", required: false }
-          - { label: "联系方式（邮箱或 QQ）", name: "contact", widget: "string", required: false }
+          - { label: "品牌名（七星）", name: "brand", widget: "string" }
+          - { label: "别名（Seven）", name: "alias", widget: "string", required: false }
+          - { label: "品牌下小字", name: "sub", widget: "string", required: false }
+          - { label: "头像", name: "avatar", widget: "image", required: false }
+          - label: "平台账号"
+            name: "platforms"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "平台名", name: "name", widget: "string" }
+              - { label: "账号/说明", name: "handle", widget: "string", required: false }
+              - { label: "主页链接", name: "url", widget: "string", required: false }
+          - { label: "素材群标题", name: "materialTitle", widget: "string", default: "素材群" }
+          - { label: "素材群说明", name: "materialDesc", widget: "text", required: false }
+          - { label: "调色库标题", name: "colorTitle", widget: "string", default: "调色库" }
+          - { label: "价格条下方小字", name: "priceNote", widget: "string", required: false }
+          - { label: "画质修复标题", name: "repairTitle", widget: "string", default: "画质修复" }
+          - { label: "画质修复说明", name: "repairDesc", widget: "text", required: false }
+          - { label: "联系板块标题", name: "contactTitle", widget: "string", default: "★ 联系接单" }
+          - { label: "联系板块说明", name: "contactText", widget: "text", required: false }
+          - { label: "联系方式（QQ/微信/邮箱）", name: "contact", widget: "string", required: false }
+          - { label: "页脚文字", name: "footerText", widget: "string", required: false }
 
+  # 2. 价格
+  - name: "pricing"
+    label: "价格"
+    files:
+      - name: "pricing"
+        label: "价格条"
+        file: "data/pricing.json"
+        fields:
+          - label: "价格条目"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.price}} {{fields.name}}"
+            fields:
+              - { label: "价格（如 3 元）", name: "price", widget: "string" }
+              - { label: "说明（如 单次 · 调色）", name: "name", widget: "string" }
+
+  # 3. 调色预设 CC
   - name: "cc"
     label: "调色预设 CC"
     files:
       - name: "cc_list"
-        label: "CC 列表"
+        label: "CC 总列表"
         file: "data/cc_list.json"
         fields:
-          - label: "CC 条目"
+          - label: "CC"
             name: "items"
             widget: "list"
-            summary: "{{fields.name}}"
+            summary: "{{fields.title}}"
             fields:
-              - { label: "CC 名称", name: "name", widget: "string" }
+              - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
+              - { label: "调色类型（如 国漫调色）", name: "category", widget: "string", required: false }
               - { label: "封面图", name: "cover", widget: "image", required: false }
-              - { label: "简介", name: "desc", widget: "text", required: false }
 
+  # 4. 动漫适配预览
   - name: "anime"
-    label: "样片图集"
+    label: "动漫适配预览"
     files:
       - name: "anime_list"
-        label: "动漫 / 作品列表"
+        label: "每条 = 一套CC × 一个动漫"
         file: "data/anime_list.json"
         fields:
-          - label: "作品条目"
+          - label: "预览条目"
             name: "items"
             widget: "list"
-            summary: "{{fields.name}}"
+            summary: "{{fields.preset}} → {{fields.anime}}"
             fields:
-              - { label: "作品名", name: "name", widget: "string" }
-              - { label: "所属 CC 名称（要和 CC 列表里的名字完全一致）", name: "cc", widget: "string" }
-              - label: "预览图"
+              - { label: "属于哪套 CC（要和 CC 名称完全一致）", name: "preset", widget: "string" }
+              - { label: "动漫名（如 斗罗大陆）", name: "anime", widget: "string" }
+              - { label: "主封面（16:9 横图）", name: "cover", widget: "image", required: false }
+              - { label: "视频链接（B站/抖音等嵌入链接，可空）", name: "videoEmbed", widget: "string", required: false }
+              - label: "更多预览图"
                 name: "gallery"
                 widget: "list"
                 required: false
                 field: { label: "图片", name: "image", widget: "image" }
 
-  - name: "pricing"
-    label: "报价"
+  # 5. 素材群
+  - name: "material"
+    label: "素材群"
     files:
-      - name: "pricing"
-        label: "价格套餐"
-        file: "data/pricing.json"
+      - name: "material_list"
+        label: "素材群列表"
+        file: "data/material_list.json"
         fields:
-          - label: "套餐条目"
+          - label: "群"
             name: "items"
             widget: "list"
             summary: "{{fields.name}}"
             fields:
-              - { label: "套餐名称", name: "name", widget: "string" }
-              - { label: "价格", name: "price", widget: "string" }
-              - { label: "价格单位", name: "unit", widget: "string", default: "元" }
-              - { label: "说明", name: "note", widget: "text", required: false }
-              - { label: "标记为最受欢迎", name: "hot", widget: "boolean", default: false, required: false }
+              - { label: "群名称", name: "name", widget: "string" }
+              - { label: "简介", name: "desc", widget: "text", required: false }
+              - { label: "封面图", name: "cover", widget: "image", required: false }
+              - { label: "视频链接（可空）", name: "videoEmbed", widget: "string", required: false }
+              - label: "群内素材图"
+                name: "gallery"
+                widget: "list"
+                required: false
+                field: { label: "图片", name: "image", widget: "image" }
+
+  # 6. 画质修复
+  - name: "repair"
+    label: "画质修复"
+    files:
+      - name: "repair_list"
+        label: "修复案例"
+        file: "data/repair_list.json"
+        fields:
+          - label: "案例"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "说明", name: "desc", widget: "text", required: false }
+              - { label: "封面/对比图", name: "cover", widget: "image", required: false }
+              - { label: "备注（如 支持老片）", name: "note", widget: "string", required: false }
