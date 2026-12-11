@@ -139,6 +139,9 @@
         .contact-box h2{margin-bottom:10px}
         .contact-box p{opacity:.85}
         .contact-box .contact-line{margin-top:14px;font-weight:600;word-break:break-all}
+        .contact-qr{margin-top:16px;display:inline-flex;flex-direction:column;align-items:center;gap:8px}
+        .contact-qr img{width:170px;height:170px;object-fit:contain;background:#fff;padding:8px;border-radius:14px;box-shadow:0 4px 14px rgba(150,120,160,.22);display:block}
+        .contact-qr span{font-size:12px;opacity:.75}
 
         footer{padding:24px 0;text-align:center;color:var(--ink-soft);font-size:12px;position:relative}
         footer::before{content:"✦ ✦ ✦";display:block;color:var(--purple);opacity:.7;letter-spacing:12px;margin-bottom:8px;font-size:12px}
@@ -188,7 +191,6 @@
             <a data-target="home">首页</a>
             <a data-target="material">素材群</a>
             <a data-target="color">调色库</a>
-            <a data-target="repair">画质修复</a>
             <a data-target="contact">联系接单</a>
         </nav>
     </div>
@@ -250,23 +252,16 @@
         </div>
     </section>
 
-    <!-- 修复 -->
-    <section id="repair" class="section">
-        <div class="container">
-            <div class="section-head">
-                <h2><span class="star">★</span> <span id="repairTitle">画质修复</span></h2>
-                <p id="repairDesc"></p>
-            </div>
-            <div class="grid" id="repairList"></div>
-        </div>
-    </section>
-
     <section id="contact" class="section">
         <div class="container">
             <div class="contact-box">
                 <h2 id="contactTitle">★ 联系接单</h2>
                 <p id="contactText">网站展示的工期、价格、预览仅供参考，具体以聊天确认为准。</p>
                 <div class="contact-line" id="contactLine"></div>
+                <div class="contact-qr" id="contactQr" style="display:none">
+                    <img id="contactQrImg" alt="扫码加我">
+                    <span id="contactQrNote">扫码加我</span>
+                </div>
             </div>
         </div>
     </section>
@@ -447,13 +442,18 @@ function renderSite(){
     setText("materialTitle", SITE.materialTitle || "素材群");
     setText("materialDesc", SITE.materialDesc || "");
     setText("colorTitle", SITE.colorTitle || "调色库");
-    setText("repairTitle", SITE.repairTitle || "画质修复");
-    setText("repairDesc", SITE.repairDesc || "");
     setText("contactTitle", SITE.contactTitle || "★ 联系接单");
     setText("contactText", SITE.contactText || "");
     const cl = document.getElementById("contactLine");
     cl.textContent = SITE.contact || "";
     cl.style.display = SITE.contact ? "" : "none";
+    const qrBox = document.getElementById("contactQr");
+    if (qrBox){
+        const q = assetUrl(SITE.qr || "");
+        qrBox.style.display = q ? "" : "none";
+        if (q) document.getElementById("contactQrImg").src = q;
+        setText("contactQrNote", SITE.qrNote || "扫码加我");
+    }
     if (SITE.footerText){
         document.getElementById("siteFooter").innerHTML = '<span class="star">★</span> ' + esc(SITE.footerText);
     }
@@ -590,19 +590,6 @@ function openMaterial(idx){
     show("view-material");
 }
 
-// ================= 修复 =================
-function renderRepairs(){
-    const wrap = document.getElementById("repairList");
-    if (!REPAIRS.length){
-        wrap.innerHTML = `<p style="color:var(--ink-soft)">暂无修复案例，登录后台添加即可。</p>`;
-        return;
-    }
-    wrap.innerHTML = REPAIRS.map((r,i) => cardHTML({title:r.title, desc:r.desc, cover:r.cover, note:r.note}).replace('class="card"', `class="card" data-idx="${i}"`)).join("");
-    wrap.querySelectorAll(".card").forEach(el => el.onclick = () => {
-        const r = REPAIRS[Number(el.dataset.idx)];
-        openPreview(r, r.title, "view-list");
-    });
-}
 
 // ================= 调色库 =================
 let activeCategory = "all";
@@ -767,7 +754,6 @@ document.getElementById("materialBackBtn").onclick = showList;
     renderSite();
     renderPrices();
     renderMaterials();
-    renderRepairs();
     renderChips();
     filterPresets();
 })();
