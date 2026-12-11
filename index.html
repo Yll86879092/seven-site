@@ -396,6 +396,7 @@ async function loadAll(){
         anime: (x.anime || "").trim(),
         cover: assetUrl(x.cover || ""),
         videoEmbed: (x.videoEmbed || "").trim(),
+        videoFile: assetUrl(x.videoFile || ""),
         gallery: galleryOf(x)
     })).filter(x => x.preset && x.anime);
     MATERIALS = ((material && material.items) || []).map((x,i) => ({
@@ -404,6 +405,7 @@ async function loadAll(){
         desc: x.desc || "",
         cover: assetUrl(x.cover || ""),
         videoEmbed: (x.videoEmbed || "").trim(),
+        videoFile: assetUrl(x.videoFile || ""),
         gallery: galleryOf(x)
     })).filter(x => x.name);
     REPAIRS = ((repair && repair.items) || []).map((x,i) => ({
@@ -497,14 +499,22 @@ const lightboxCount = document.getElementById("lightboxCount");
 let previewReturn = "view-list";
 let lbList = [], lbIndex = 0;
 
+function isVideoFile(u){
+    return /\.(mp4|webm|ogv|mov|m4v)(\?.*)?$/i.test(u);
+}
+function videoBlock(v){
+    if (!v) return "";
+    if (!/^https?:/i.test(v) || isVideoFile(v)){
+        return `<div class="preview-video"><video src="${esc(v)}" controls playsinline style="width:100%;border-radius:14px;background:#000"></video></div>`;
+    }
+    return `<div class="preview-video"><iframe src="${esc(v)}" allowfullscreen></iframe></div>`;
+}
 function openPreview(item, title, returnView){
     previewTitle.textContent = title || "预览";
     previewReturn = returnView || "view-list";
     const parts = [];
-    if (item.videoEmbed){
-        const v = item.videoEmbed;
-        parts.push(`<div class="preview-video">${/^https?:/.test(v) ? `<iframe src="${esc(v)}" allowfullscreen></iframe>` : `<video src="${esc(v)}" controls style="width:100%;border-radius:14px"></video>`}</div>`);
-    }
+    const vv = item.videoFile || item.videoEmbed;
+    if (vv) parts.push(videoBlock(vv));
     const imgs = [];
     if (item.cover) imgs.push(item.cover);
     imgs.push(...(item.gallery || []));
@@ -569,7 +579,7 @@ function openMaterial(idx){
     if (d.cover) imgs.push(d.cover);
     imgs.push(...d.gallery);
     document.getElementById("materialDetailMedia").innerHTML =
-        (d.videoEmbed ? (/^https?:/.test(d.videoEmbed) ? `<iframe src="${esc(d.videoEmbed)}" allowfullscreen></iframe>` : `<video src="${esc(d.videoEmbed)}" controls style="width:100%;border-radius:12px"></video>`) : "") +
+        ((d.videoFile || d.videoEmbed) ? videoBlock(d.videoFile || d.videoEmbed).replace('preview-video', 'material-video') : "") +
         (imgs.length ? `<div class="gallery">${imgs.map((g,i) => `<img src="${esc(g)}" data-g="${i}" loading="lazy">`).join("")}</div>` : "");
     document.getElementById("materialDetailInfo").innerHTML = `
         <h2>★ ${esc(d.name)}</h2>
