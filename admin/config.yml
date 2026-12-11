@@ -55,13 +55,22 @@ collections:
           - { label: "素材群标题", name: "materialTitle", widget: "string", default: "素材群" }
           - { label: "素材群说明", name: "materialDesc", widget: "text", required: false }
           - { label: "调色库标题", name: "colorTitle", widget: "string", default: "调色库" }
-          - { label: "价格条下方小字", name: "priceNote", widget: "string", required: false }
-          - { label: "工期说明（如 工期：24 小时）", name: "durationNote", widget: "string", required: false }
+          - { label: "价目表卡片标题", name: "priceTitle", widget: "string", default: "价目表" }
+          - label: "必看卡片（一条一行）"
+            name: "notices"
+            widget: "list"
+            required: false
+            field: { label: "条目", name: "text", widget: "string" }
+          - { label: "必看卡片标题", name: "noticeTitle", widget: "string", default: "必看" }
           - { label: "联系板块标题", name: "contactTitle", widget: "string", default: "★ 联系接单" }
           - { label: "联系板块说明", name: "contactText", widget: "text", required: false }
-          - { label: "联系方式（QQ/微信/邮箱）", name: "contact", widget: "string", required: false }
-          - { label: "二维码图片（微信/QQ 加好友码）", name: "qr", widget: "image", required: false }
-          - { label: "二维码下方小字", name: "qrNote", widget: "string", required: false, default: "扫码加我" }
+          - label: "联系方式（一条一行，如 QQ：xxx）"
+            name: "contactRows"
+            widget: "list"
+            required: false
+            field: { label: "一行", name: "text", widget: "string" }
+          - { label: "QQ 二维码", name: "qrQQ", widget: "image", required: false }
+          - { label: "微信二维码", name: "qrWechat", widget: "image", required: false }
           - { label: "页脚文字", name: "footerText", widget: "string", required: false }
 
   # 2. 价格
@@ -69,7 +78,7 @@ collections:
     label: "价格"
     files:
       - name: "pricing"
-        label: "价格条"
+        label: "价目表"
         file: "data/pricing.json"
         fields:
           - label: "价格条目"
