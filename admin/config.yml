@@ -56,11 +56,11 @@ collections:
           - { label: "素材群说明", name: "materialDesc", widget: "text", required: false }
           - { label: "调色库标题", name: "colorTitle", widget: "string", default: "调色库" }
           - { label: "价格条下方小字", name: "priceNote", widget: "string", required: false }
-          - { label: "画质修复标题", name: "repairTitle", widget: "string", default: "画质修复" }
-          - { label: "画质修复说明", name: "repairDesc", widget: "text", required: false }
           - { label: "联系板块标题", name: "contactTitle", widget: "string", default: "★ 联系接单" }
           - { label: "联系板块说明", name: "contactText", widget: "text", required: false }
           - { label: "联系方式（QQ/微信/邮箱）", name: "contact", widget: "string", required: false }
+          - { label: "二维码图片（微信/QQ 加好友码）", name: "qr", widget: "image", required: false }
+          - { label: "二维码下方小字", name: "qrNote", widget: "string", required: false, default: "扫码加我" }
           - { label: "页脚文字", name: "footerText", widget: "string", required: false }
 
   # 2. 价格
@@ -144,20 +144,3 @@ collections:
                 required: false
                 field: { label: "图片", name: "image", widget: "image" }
 
-  # 6. 画质修复
-  - name: "repair"
-    label: "画质修复"
-    files:
-      - name: "repair_list"
-        label: "修复案例"
-        file: "data/repair_list.json"
-        fields:
-          - label: "案例"
-            name: "items"
-            widget: "list"
-            summary: "{{fields.title}}"
-            fields:
-              - { label: "标题", name: "title", widget: "string" }
-              - { label: "说明", name: "desc", widget: "text", required: false }
-              - { label: "封面/对比图", name: "cover", widget: "image", required: false }
-              - { label: "备注（如 支持老片）", name: "note", widget: "string", required: false }
