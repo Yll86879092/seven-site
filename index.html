@@ -22,6 +22,7 @@
             --nav-text:#5a2f45;
         }
         *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+        html,body{max-width:100%;overflow-x:hidden}
         body{background:var(--cream);color:var(--ink);background-image:radial-gradient(circle at 12% 20%,rgba(216,205,240,.16) 0,transparent 26%),radial-gradient(circle at 88% 12%,rgba(207,226,247,.2) 0,transparent 24%),radial-gradient(circle at 82% 86%,rgba(253,234,241,.5) 0,transparent 30%)}
         body::before{content:"✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★";position:fixed;inset:0;z-index:0;pointer-events:none;color:var(--pink-soft);font-size:18px;letter-spacing:26px;line-height:3.4;overflow:hidden;opacity:.55}
         header,.section,.view,.contact-box,footer{position:relative;z-index:1}
@@ -67,11 +68,11 @@
         .info-title{font-size:16px;color:var(--nav-text);margin-bottom:12px;display:flex;align-items:center;gap:6px;font-weight:700}
         .info-title .star{color:var(--accent)}
         .price-rows{display:flex;flex-direction:column}
-        .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+        .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);min-width:0}
         .price-row:first-child{padding-top:0}
         .price-row:last-child{border-bottom:none;padding-bottom:0}
-        .price-row span{font-size:14px;color:var(--ink);line-height:1.5}
-        .price-row b{color:var(--accent);font-size:16px;font-weight:700;white-space:nowrap}
+        .price-row span{flex:1 1 auto;min-width:0;font-size:14px;color:var(--ink);line-height:1.5;word-break:break-word}
+        .price-row b{flex:0 0 auto;color:var(--accent);font-size:16px;font-weight:700;white-space:nowrap}
         .notice-rows{list-style:none;display:flex;flex-direction:column;gap:9px}
         .notice-rows li{font-size:13.5px;color:var(--ink);line-height:1.6;padding-left:16px;position:relative}
         .notice-rows li::before{content:"✦";position:absolute;left:0;top:1px;color:var(--pink);font-size:11px}
