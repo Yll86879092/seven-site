@@ -629,7 +629,7 @@ lightbox.addEventListener("touchend", e => {
 function renderMaterials(){
     const wrap = document.getElementById("materialList");
     if (!MATERIALS.length){
-        wrap.innerHTML = `<p style="color:var(--ink-soft)">素材群整理中，敬请期待。</p>`;
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">还没有素材群，登录后台添加即可。</p>`;
         return;
     }
     wrap.innerHTML = MATERIALS.map((m,i) => `
@@ -685,14 +685,14 @@ function renderChips(){
     document.querySelector("#allChipWrap .chip").onclick = () => { activeCategory = "all"; document.getElementById("searchInput").value = ""; renderChips(); filterPresets(); };
 
     document.getElementById("animeChips").innerHTML = allAnimes.map(t =>
-        `<a class="chip" data-anime="${esc(t)}">${esc(t)}</a>`).join("") || `<span style="font-size:13px;color:var(--ink-soft)">暂无动漫分类</span>`;
+        `<a class="chip" data-anime="${esc(t)}">${esc(t)}</a>`).join("") || `<span style="font-size:13px;color:var(--ink-soft)">后台添加预览后这里会出现动漫</span>`;
     document.querySelectorAll("#animeChips .chip").forEach(c => c.onclick = () => openAnime(c.dataset.anime));
 }
 
 function renderPresetGrid(list){
     const wrap = document.getElementById("colorList");
     if (!list.length){
-        wrap.innerHTML = `<p style="color:var(--ink-soft)">调色预设整理中，敬请期待。</p>`;
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">还没有调色预设，登录后台添加第一条 CC 即可。</p>`;
         return;
     }
     wrap.innerHTML = list.map(p => `
@@ -734,7 +734,7 @@ function renderDetailGroups(list){
     const tags = sortByPinyin(Object.keys(groups));
     const wrap = document.getElementById("detailGroups");
     if (!tags.length){
-        wrap.innerHTML = `<p style="color:var(--ink-soft)">该调色的动漫预览整理中，敬请期待。</p>`;
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">暂无该调色的动漫预览，登录后台在「动漫适配」里添加。</p>`;
         return;
     }
     const presetTitle = (currentPreset && currentPreset.title) || "";
