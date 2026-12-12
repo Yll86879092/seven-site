@@ -734,7 +734,7 @@ function renderDetailGroups(list){
     const tags = sortByPinyin(Object.keys(groups));
     const wrap = document.getElementById("detailGroups");
     if (!tags.length){
-        wrap.innerHTML = `<p style="color:var(--ink-soft)">暂无该调色的动漫预览，登录后台在「动漫适配」里添加。</p>`;
+        wrap.innerHTML = "";
         return;
     }
     const presetTitle = (currentPreset && currentPreset.title) || "";
